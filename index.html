@@ -175,6 +175,10 @@ ul.spots .go{font-size:12px;color:var(--accent);white-space:nowrap}
 .bkrow small{grid-column:1/-1;font-size:12px;color:var(--muted)}
 .bklinks{display:grid;gap:6px}
 .bkbtn{display:block;background:var(--indigo);color:var(--bg);text-decoration:none;border-radius:10px;padding:10px 12px;font-weight:700;font-size:14px}
+.bkstatus{margin:0;font-weight:700;color:var(--indigo);background:var(--ice);border-radius:8px;padding:8px 10px;font-size:13.5px}
+ol.bksteps{margin:0;padding-left:1.4em;display:grid;gap:8px;font-size:13.5px}
+ol.bksteps b{color:var(--ink)}
+ol.bksteps p{margin:2px 0 0;color:var(--muted)}
 ol.bktips{margin:0;padding-left:1.3em;display:grid;gap:8px;font-size:13.5px}
 ol.bktips b{color:var(--indigo)}
 ol.bktips p{margin:2px 0 0;color:var(--ink)}
@@ -393,6 +397,19 @@ const TRIP = {
   booking:{
     title:"新幹線訂票協助",
     lead:"上越新幹線指定席是乘車日前一個月的早上 10:00（日本時間）開賣。12/27 的票 11/27 已開賣，12/30 的票 11/30 已開賣，現在就可以訂。",
+    status:"目前狀態：決定買單程票，尚未訂到（訂票網站維修中，稍後再試）",
+    steps:[
+      ["開啟訂票網站","用下方第一個按鈕進入 JR-EAST Train Reservation。顯示維修中就晚點再試；也可以換手機網路或換瀏覽器。"],
+      ["登入或註冊","第一次使用要用 Email 註冊會員。"],
+      ["訂 12/27 去程","出發「上野 Ueno」，抵達「越後湯沢 Echigo-Yuzawa」，日期 12/27，選上野 15:25 前發車的とき或たにがわ，普通車指定席。"],
+      ["訂 12/30 回程","出發「越後湯沢」，抵達「東京 Tokyo」（去浜松町比較順），日期 12/30。新幹線時間抓在飯店接駁車到站後 30 分鐘以上。"],
+      ["人數與座位","5 人放在同一筆訂單，座位比較容易排在一起。"],
+      ["填姓名、付款","姓名照護照英文拼音；用背面有磁條的信用卡付款，之後取票要用同一張卡。"],
+      ["存好訂票編號","把確認信和訂票編號截圖存在手機（不要放在這個公開網頁）。"],
+      ["12/27 在上野站取票","到 JR 東日本的指定席售票機，用訂票編號和同一張信用卡把兩張票一起取出。"],
+      ["訂好後回報","把兩張票的車次和發車時間告訴 Claude，網頁會更新成確定時間。"]
+    ],
+    fallback:"如果到出發前都訂不到：12/27 到上野站後，用車站的指定席售票機或綠色窗口（みどりの窓口）當場買。年末指定席可能已滿，最後備案是自由席（可能要站），請預留排隊時間。",
     links:[
       ["JR-EAST Train Reservation（外國旅客訂票，進站後右上角可切換語言）","https://www.eki-net.com/en/jreast-train-reservation/top/index"],
       ["打不開時：從 JR 東日本官網進入","https://www.jreast.co.jp/multi/zh-CHT/"],
@@ -883,12 +900,20 @@ function renderBooking(){
   dt.append(el("summary",null,b.title));
   const body = el("div","bk");
   body.append(el("p","twarn",b.lead));
+  if (b.status) body.append(el("p","bkstatus",b.status));
   const sale = el("div","bksale");
   b.sale.forEach(([d,when,note])=>{ const r=el("div","bkrow"); r.append(el("b",null,d), el("span","ttag",when), el("small",null,note)); sale.append(r); });
   body.append(sale);
   const links = el("div","bklinks");
   b.links.forEach(([t,u])=>{ const a=el("a","bkbtn",t); a.href=u; a.target="_blank"; a.rel="noopener"; links.append(a); });
   body.append(links);
+  if (b.steps){
+    body.append(el("div","label","訂票步驟"));
+    const st = el("ol","bksteps");
+    b.steps.forEach(([t,d])=>{ const li=el("li"); li.append(el("b",null,t), el("p",null,d)); st.append(li); });
+    body.append(st);
+  }
+  if (b.fallback){ const f=el("p","apnote"); f.append(el("b",null,"備案："), document.createTextNode(b.fallback)); body.append(f); }
   body.append(el("div","label","常見問題與注意事項"));
   const ol = el("ol","bktips");
   b.tips.forEach(([t,d])=>{ const li=el("li"); li.append(el("b",null,t), el("p",null,d)); ol.append(li); });
