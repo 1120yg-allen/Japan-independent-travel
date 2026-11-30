@@ -178,7 +178,11 @@ ul.spots .go{font-size:12px;color:var(--accent);white-space:nowrap}
 ol.bktips{margin:0;padding-left:1.3em;display:grid;gap:8px;font-size:13.5px}
 ol.bktips b{color:var(--indigo)}
 ol.bktips p{margin:2px 0 0;color:var(--ink)}
-#booking details{margin-bottom:10px}
+#booking details,#ski details{margin-bottom:10px}
+.gearwrap{overflow-x:auto}
+table.gear{border-collapse:collapse;width:100%;font-size:13.5px}
+table.gear th,table.gear td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.gear th{font-size:12px;color:var(--muted);font-weight:500}
 .alts{margin-top:4px;color:var(--muted);line-height:1.5}
 .hotel,.meals{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px}
 .hotel b{font-size:15px}
@@ -220,6 +224,7 @@ footer{color:var(--muted);font-size:12px;padding-block:0 30px}
   <section class="block" style="padding-bottom:24px">
     <div class="label">旅途工具</div>
     <div id="booking"></div>
+    <div id="ski"></div>
     <details open>
       <summary>行李清單（勾選會記在這支手機）</summary>
       <div class="check" id="packing"></div>
@@ -249,10 +254,10 @@ const TRIP = {
   version: "草稿・行程細節待補",
   agency: "自由行",
   start: "2026-12-27",
-  pax: "",
+  pax: "滑雪 5 人・12/30 起在東京與太太會合",
   days: [
     { date:"2026-12-27", title:"松山 → 羽田 → 越後湯澤", route:"松山機場 → 羽田機場 → 東京站 → 上越新幹線 → 越後湯澤",
-      flight:{no:"CI220 華航", from:"台北松山 TSA", to:"東京羽田 HND", dep:"09:00", arr:"12:50", note:"台灣時間起飛，日本時間抵達（日本快 1 小時）"},
+      flight:{no:"CI220 華航", from:"台北松山 TSA", to:"東京羽田 HND", dep:"09:00", arr:"12:50", note:"想看富士山：去程選左側靠窗（A 排），避開機翼上方的排數（網路整理的口訣，實際依航路與天氣）｜日本快 1 小時"},
       places:[
         {role:"出發", name:"台北・松山機場", lat:25.0697, lon:121.5517, tz:"Asia/Taipei", tw:true, hour:7, normal:[20,15], links:TW_LINKS},
         {role:"抵達 12:50", name:"羽田機場", lat:35.5494, lon:139.7798, hour:13, normal:[12,4], area:"130000"},
@@ -263,8 +268,9 @@ const TRIP = {
         ["09:00","CI220 松山 → 羽田","",""],
         ["12:50","抵達羽田機場","入境、領行李約 1 小時",""],
         ["約 14:00","羽田 → 東京站","單軌電車到浜松町，再轉 JR 山手線或京濱東北線到東京站，約 45–60 分",""],
-        ["約 15:00","上越新幹線 東京 → 越後湯澤","約 1 小時 15–30 分；年末返鄉潮，現在就該訂指定席，訂票方法見頁面下方「新幹線訂票協助」","注意"],
-        ["約 16:30","越後湯澤站 → 飯店接駁車","西口步行 2 分的案內所搭車；12/27 末班 21:30",""],
+        ["約 15:20 前","上越新幹線 東京 → 越後湯澤","約 1 小時 15–30 分；要在 17:00 前到站，請訂 15:20 前發車的班次。訂票方法見頁面下方「新幹線訂票協助」","注意"],
+        ["17:00","越後湯澤站 雪具店接送","SNOW RENTAL SHOP 來車站接 5 人（含行李）到門市，取雪具、試穿；由你當聯絡代表",""],
+        ["","雪具店 → 飯店怎麼去","請先問雪具店會不會送到飯店；不送的話，回越後湯澤站西口案內所搭飯店接駁車（12/27 末班 21:30）","待補"],
         ["晚上","辦理入住","17:00–23:00 在 1 樓櫃台或館內全家櫃台；入口 17:00 後自動上鎖",""]
       ],
       transit:{
@@ -290,8 +296,11 @@ const TRIP = {
     { date:"2026-12-28", title:"滑雪 Day 1", route:"Angel Resort → 岩原滑雪場",
       places:[ {...YZ, role:"滑雪場山腳・飯店", hour:10} ],
       items:[
-        ["早上","前往滑雪場","旅行社網站寫岩原滑雪場步行約 3 分，以現場為準",""],
-        ["","雪具租借","飯店官網有雪具租借連結，詳情待確認","待補"],
+        ["09:30","滑雪課（洽詢中，尚未確認預約）","單板初學者 4 人一組；集合在岩原滑雪場山上 RC2（接駁車下車走 2 分），也可改在山腳 RC1","待補"],
+        ["09:30–12:30","上午課程","",""],
+        ["12:30–13:30","午餐（自理）","山上有很多餐廳",""],
+        ["13:30–15:30","下午課程","全天共 5 小時，4 人 NT$16,800",""],
+        ["","取消規定","60 天前告知退 100% 訂金、30 天前退 50%、15 天前退 0%。現在距離上課不到 30 天，訂了之後取消可能拿不回訂金","注意"],
         ["","山頂比山腳冷","海拔每升高 100m 約降 0.6°C，山頂可能比下方預報冷 3–6°C，風也大","注意"],
         ["晚上","飯店休息","溫泉大浴場免費；晚餐可在全家買或用房間廚房",""]
       ],
@@ -300,18 +309,19 @@ const TRIP = {
     { date:"2026-12-29", title:"滑雪 Day 2", route:"岩原滑雪場",
       places:[ {...YZ, role:"滑雪場山腳・飯店", hour:10} ],
       items:[
-        ["全天","滑雪","行程細節待補","待補"],
+        ["全天","自由滑雪","岩原滑雪場 2026/12/19–2027/3/28 營業（雪場預定日期，依現場雪況調整）",""],
         ["晚上","整理行李","明天移動到東京；雪衣、雪靴記得晾乾",""]
       ],
       hotel:{key:"yz", lat:36.93098, lon:138.84012, name:"Angel Resort Yuzawa（續住）", tel:"0570-012334（按 2）"} },
 
-    { date:"2026-12-30", title:"越後湯澤 → 東京", route:"飯店接駁車 → 越後湯澤站 → 上越新幹線 → 東京 → 浜松町",
+    { date:"2026-12-30", title:"越後湯澤 → 東京・與太太會合", route:"飯店接駁車 → 越後湯澤站 → 上越新幹線 → 東京 → 浜松町",
       places:[ {...YZ, role:"上午出發", hour:10}, {...HM, role:"晚上・住宿周邊", hour:20} ],
       items:[
         ["上午","退房、搭接駁車到越後湯澤站","退房時間待確認","待補"],
         ["","上越新幹線 越後湯澤 → 東京","約 1 小時 15–30 分；建議先訂指定席",""],
         ["","東京 → 浜松町","JR 山手線或京濱東北線，約 5 分；飯店在浜松町站北口步行約 4 分",""],
-        ["傍晚","入住名鐵 Inn 浜松町","入住時間待確認","待補"]
+        ["傍晚","入住名鐵 Inn 浜松町","入住時間待確認","待補"],
+        ["","與太太會合","會合時間與地點待補","待補"]
       ],
       transit:{
         title:"交通：飯店 → 越後湯澤站",
@@ -334,12 +344,27 @@ const TRIP = {
       ],
       hotel:{key:"hm", lat:35.65794, lon:139.75566, name:"名鐵 Inn 浜松町（續住）"} },
 
-    { date:"2027-01-01", title:"東京・元旦", route:"東京自由活動",
-      places:[ {...HM, role:"全天", hour:12, normal:[10,1]} ],
+    { date:"2027-01-01", title:"東京迪士尼樂園・元旦", route:"浜松町 → 東京站 → JR 京葉線 → 舞浜",
+      places:[ {...HM, role:"早上出發", hour:7, normal:[10,1]},
+        {role:"樂園（舞浜）", name:"東京迪士尼樂園", lat:35.6329, lon:139.8804, hour:13, normal:[10,1], area:"120000"} ],
       items:[
-        ["上午","初詣（新年參拜）","增上寺在附近；淺草寺可從大門站搭都營淺草線直達淺草站；明治神宮人潮最多",""],
-        ["","元旦很多店休息","便利商店照常營業","注意"]
+        ["07:45","從飯店出發","走到浜松町站約 4 分",""],
+        ["約 08:30","抵達舞浜站","步行約 5 分到樂園入口",""],
+        ["09:00–21:00","東京迪士尼樂園","官方營運月曆的 1/1 營業時間；1/1–1/11 有新年活動",""],
+        ["","門票要先買","1/1 一日護照 ¥11,900（價格依日期不同），來園日前 2 個月 14:00 開賣，現在已在販售；原則上沒有現場票，請用官網或 App 先買","注意"],
+        ["","元旦人潮多","預測熱門設施排隊約 90 分以上，建議用官方 App 買快速通行（Premier Access）或規劃排隊順序","注意"],
+        ["","12/31 沒有跨年夜營業","今年沒有除夕倒數活動",""]
       ],
+      transit:{
+        title:"交通：飯店 ↔ 東京迪士尼樂園",
+        transport:[
+          {name:"JR 山手線 + 京葉線", tag:"約 40 分", time:"浜松町 → 東京 → 舞浜",
+           how:"浜松町搭 JR 山手線或京濱東北線到「東京」（約 5–6 分）。在東京站轉 JR 京葉線到「舞浜」（約 15 分，¥230）。舞浜站走 5 分到樂園。",
+           warn:"東京站的京葉線月台離其他月台很遠，要走 350m 以上，中間有好幾段電動步道，轉乘請抓 10–15 分。",
+           links:[["迪士尼官方交通資訊","https://www.tokyodisneyresort.jp/tdr/access/railway/"]]}
+        ],
+        sources:[["東京迪士尼樂園新年活動","https://www.tokyodisneyresort.jp/treasure/newyear2027/tdl/"],["官方營運月曆 2027/1","https://www.tokyodisneyresort.jp/tdl/monthly/calendar/202701/"],["年末年始營業整理","https://castel.jp/p/9919"],["1 月人潮預測","https://disneyreal.asumirai.info/monthly/disneyland-forecast-2027-1.html"],["東京 → 舞浜交通","https://ekitan.com/transit/article/access/sta2590_sta3022"]]
+      },
       hotel:{key:"hm", lat:35.65794, lon:139.75566, name:"名鐵 Inn 浜松町（續住）"} },
 
     { date:"2027-01-02", title:"東京・新年第二天", route:"東京自由活動",
@@ -351,7 +376,7 @@ const TRIP = {
       hotel:{key:"hm", lat:35.65794, lon:139.75566, name:"名鐵 Inn 浜松町（續住）"} },
 
     { date:"2027-01-03", title:"羽田 → 松山", route:"浜松町 → 單軌電車 → 羽田機場 → 松山機場",
-      flight:{no:"CI221 華航", from:"東京羽田 HND", to:"台北松山 TSA", dep:"14:15", arr:"17:15", note:"日本時間起飛，台灣時間抵達"},
+      flight:{no:"CI221 華航", from:"東京羽田 HND", to:"台北松山 TSA", dep:"14:15", arr:"17:15", note:"想看富士山：回程選右側靠窗（K 排），避開機翼上方的排數（網路整理的口訣）｜日本時間起飛，台灣時間抵達"},
       places:[ {...HM, role:"上午出發", hour:11, normal:[10,1]},
         {role:"起飛 14:15", name:"羽田機場", lat:35.5494, lon:139.7798, hour:14, normal:[10,2], area:"130000"},
         {role:"抵達 17:15", name:"台北・松山機場", lat:25.0697, lon:121.5517, tz:"Asia/Taipei", tw:true, hour:17, normal:[19,14], links:TW_LINKS} ],
@@ -395,6 +420,24 @@ const TRIP = {
       ["新幹線行李規定整理","https://www.kkday.com/zh-tw/blog/227475/asia-japan-shinkansen-reservation"]
     ]
   },
+  ski:{
+    title:"滑雪團資料（5 人）",
+    rental:{name:"SNOW RENTAL SHOP（LINE 官方帳號）", note:"5 人分 3 筆訂單。12/27 17:00 越後湯澤站接送到門市取雪具、試穿（店家已確認「2026/12/27 17:00，5 位大人含行李」）。接送由你當聯絡代表。"},
+    gear:[
+      ["李楊正","單板","26.5","租安全帽"],
+      ["李昀芮","雙板","23.5","全套租借"],
+      ["李晏嘉","單板","28.5","租安全帽"],
+      ["楊庚羲","雙板","29","租安全帽"],
+      ["俞景致","單板","27.5","租安全帽"]
+    ],
+    gearNote:"雪衣、雪褲、手套、雪鏡、防摔褲、護膝除了李昀芮以外都自備。",
+    checks:[
+      "跟雪具店的訊息寫 12/27（五），但 2026/12/27 其實是星期日。店家回覆的日期是對的，只是星期寫錯",
+      "李昀芮那組的租期：店家回覆「租 12/27 提前取」，建議再確認是 12/28–12/29 跟其他人一樣",
+      "滑雪課問的是「4 人單板初學者」，但雪具清單是 3 人單板、2 人雙板，上課人數和板型請再對一下"
+    ],
+    lesson:"12/28 全天課（洽詢中）：9:30–12:30、13:30–15:30，4 人 NT$16,800，岩原山上 RC2 集合。"
+  },
   packing:["護照（效期 6 個月以上）","Visit Japan Web 入境 QR Code","日圓現金＋信用卡","Suica 等交通 IC 卡（手機版也可以）","新幹線車票（えきねっと訂票）","飯店 MyPage 登記 QR Code","雪衣、雪褲","滑雪手套、毛帽或安全帽","雪鏡、防曬乳","排汗發熱衣 2–3 套","羽絨外套（東京用）","暖暖包","行動電源（≤100Wh，隨身）","常備藥品"],
   contacts:[
     ["旅伴 1","（姓名・手機）待填"],
@@ -404,6 +447,8 @@ const TRIP = {
     ["保險海外急難救助","（24 小時電話）待填"],
     ["信用卡掛失","（發卡銀行電話）待填"],
     ["Angel Resort Yuzawa","0570-012334（按 2）"],
+    ["雪具店","SNOW RENTAL SHOP（LINE 官方帳號）"],
+    ["滑雪教練","Jia-rou Liu（Instagram：jiarou_liu）"],
     ["名鐵 Inn 浜松町","（電話）待填"],
     ["日本 警察","110"],
     ["日本 救護車・消防","119"],
@@ -851,8 +896,27 @@ function renderBooking(){
   dt.append(body); box.append(dt);
 }
 
+function renderSki(){
+  const k = TRIP.ski, box = $("#ski"); if (!k || !box) return;
+  box.replaceChildren();
+  const dt = el("details"); dt.open = true; dt.append(el("summary",null,k.title));
+  const body = el("div","bk");
+  const r = el("div","bkrow"); r.append(el("b",null,k.rental.name), el("small",null,k.rental.note)); body.append(r);
+  const wrap = el("div","gearwrap");
+  const tb = el("table","gear");
+  const hd = el("tr"); ["姓名","板型","雪鞋 (cm)","租借"].forEach(h=>hd.append(el("th",null,h))); tb.append(hd);
+  k.gear.forEach(row=>{ const tr=el("tr"); row.forEach((c,i)=>tr.append(el("td", i===2?"num":null, c))); tb.append(tr); });
+  wrap.append(tb); body.append(wrap);
+  body.append(el("p","apnote",k.gearNote));
+  body.append(el("p","apnote",k.lesson));
+  body.append(el("div","label","請再確認"));
+  const ul = el("ul","glist"); k.checks.forEach(t=>ul.append(el("li",null,t))); body.append(ul);
+  dt.append(body); box.append(dt);
+}
+
 function renderTools(){
   renderBooking();
+  renderSki();
   const done = store.get("yz-packing") || {};
   const box = $("#packing"); box.replaceChildren();
   TRIP.packing.forEach((item,i)=>{
