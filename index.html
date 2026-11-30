@@ -199,6 +199,8 @@ details+details,#guides details,#guides+details{margin-top:10px}
 .glist{margin:8px 0 0;padding-left:1.2em;font-size:14px;display:grid;gap:4px}
 summary{cursor:pointer;font-weight:700;color:var(--indigo)}
 .check{display:grid;gap:6px;margin-top:8px}
+.pkgroup{font-size:12.5px;font-weight:700;color:var(--indigo);margin-top:8px}
+.pkprog{margin:0;font-size:12.5px;color:var(--muted)}
 .check label{display:flex;gap:8px;align-items:center;font-size:14px}
 .check input{width:18px;height:18px;accent-color:var(--accent)}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin-top:8px;font-size:14px}
@@ -230,7 +232,7 @@ footer{color:var(--muted);font-size:12px;padding-block:0 30px}
     <div id="booking"></div>
     <div id="ski"></div>
     <details open>
-      <summary>行李清單（勾選會記在這支手機）</summary>
+      <summary>出國行李清單（勾選會記在這支手機）</summary>
       <div class="check" id="packing"></div>
     </details>
     <div id="guides"></div>
@@ -509,7 +511,60 @@ const TRIP = {
     ],
     lesson:"12/28 單板全天課（洽詢中）：3 人（李楊正、李晏嘉、俞景致），9:30–12:30、13:30–15:30，岩原山上 RC2 集合。原報價是 4 人 NT$16,800，3 人的費用待教練回覆。"
   },
-  packing:["護照（效期 6 個月以上）","Visit Japan Web 入境 QR Code","日圓現金＋信用卡","Suica 等交通 IC 卡（手機版也可以）","新幹線車票（えきねっと訂票）","飯店 MyPage 登記 QR Code","雪衣、雪褲","滑雪手套、毛帽或安全帽","雪鏡、防曬乳","排汗發熱衣 2–3 套","羽絨外套（東京用）","暖暖包","行動電源（≤100Wh，隨身）","常備藥品"],
+  packing:[
+    {g:"證件與預約", items:[
+      "護照（效期 6 個月以上）",
+      "簽證（台灣護照短期觀光免簽，不用辦）",
+      "Visit Japan Web 入境 QR Code",
+      "海外旅遊保險單",
+      "飯店訂單（Angel Resort、名鐵 Inn）",
+      "登機證（紙本或電子）",
+      "Angel Resort MyPage 登記 QR Code",
+      "新幹線車票訂單（12/27、12/30）",
+      "迪士尼門票（App 裡的 QR Code）",
+      "滑雪課、雪具租借、&TEAM CAFE 預約證明（截圖）"]},
+    {g:"錢與 3C", items:[
+      "錢包（日圓現金、信用卡、提款卡）",
+      "訂新幹線用的那張信用卡（取票要用）",
+      "Suica 等交通 IC 卡（手機版也可以）",
+      "手機",
+      "日本網卡或 eSIM、SIM 卡針或萬字夾",
+      "充電線、充電頭（日本插座和台灣相同，不用轉接頭）",
+      "行動電源（≤100Wh，只能隨身帶，不能托運）",
+      "耳機",
+      "筆電、平板、電子書閱讀器"]},
+    {g:"滑雪裝備（12/28–12/29）", items:[
+      "雪衣、雪褲",
+      "滑雪手套",
+      "毛帽或耳罩（安全帽在雪具店租）",
+      "雪鏡",
+      "防曬乳（雪地反光強）",
+      "排汗發熱衣 2–3 套",
+      "暖暖包"]},
+    {g:"衣物", items:[
+      "貼身衣物（穿 1 帶 3）",
+      "換洗衣物（穿 1 帶 3）",
+      "外套（穿 1 帶 1；東京用羽絨外套）",
+      "鞋子（穿 1；選防滑好走的，雪地和迪士尼都會走很多路）",
+      "睡衣一套"]},
+    {g:"盥洗與保養", items:[
+      "牙膏、牙刷（兩間飯店都有提供，想用自己的再帶）",
+      "毛巾（兩間飯店都有提供，可不帶）",
+      "刮鬍刀",
+      "護手霜、保濕噴霧、潤唇膏（冬天很乾）",
+      "身體乳液（隨身液體每瓶 ≤100ml，其餘放托運）"]},
+    {g:"藥品與衛生", items:[
+      "常用藥品（暈車藥、過敏藥、感冒藥、腸胃藥；處方藥帶證明）",
+      "防疫用品（口罩、酒精搓手液、消毒濕紙巾）",
+      "面紙"]},
+    {g:"隨身小物", items:[
+      "空水瓶（過安檢後再裝水）",
+      "原子筆",
+      "眼罩、頸枕、耳塞（航程約 3–4 小時，可選擇帶）",
+      "隨身包、後背包",
+      "行李箱（回程預留伴手禮空間）",
+      "家裡鑰匙"]}
+  ],
   contacts:[
     ["旅伴 1","（姓名・手機）待填"],
     ["旅伴 2","（姓名・手機）待填"],
@@ -1007,11 +1062,20 @@ function renderTools(){
   renderSki();
   const done = store.get("yz-packing") || {};
   const box = $("#packing"); box.replaceChildren();
-  TRIP.packing.forEach((item,i)=>{
-    const lab = el("label"); const cb = el("input"); cb.type="checkbox"; cb.id="pk"+i; cb.checked=!!done[item];
-    cb.addEventListener("change",()=>{ done[item]=cb.checked; store.set("yz-packing",done); });
-    lab.append(cb, document.createTextNode(item)); box.append(lab);
+  let n = 0, total = 0, got = 0;
+  const prog = el("p","pkprog");
+  const upd = ()=>{ prog.textContent = `已準備 ${got} / ${total} 項`; };
+  TRIP.packing.forEach(grp=>{
+    const group = typeof grp === "string" ? {g:"", items:[grp]} : grp;
+    if (group.g) box.append(el("div","pkgroup",group.g));
+    group.items.forEach(item=>{
+      total++; if (done[item]) got++;
+      const lab = el("label"); const cb = el("input"); cb.type="checkbox"; cb.id="pk"+(n++); cb.checked=!!done[item];
+      cb.addEventListener("change",()=>{ done[item]=cb.checked; got += cb.checked?1:-1; upd(); store.set("yz-packing",done); });
+      lab.append(cb, document.createTextNode(item)); box.append(lab);
+    });
   });
+  upd(); box.prepend(prog);
   const g = $("#guides"); g.replaceChildren();
   (TRIP.guides||[]).forEach(x=>{ const dt=el("details"); dt.append(el("summary",null,x.title)); const ul=el("ul","glist"); x.items.forEach(t=>ul.append(el("li",null,t))); dt.append(ul); g.append(dt); });
   const dl = $("#contacts"); dl.replaceChildren();
