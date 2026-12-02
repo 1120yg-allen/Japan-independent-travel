@@ -182,7 +182,7 @@ ol.bksteps p{margin:2px 0 0;color:var(--muted)}
 ol.bktips{margin:0;padding-left:1.3em;display:grid;gap:8px;font-size:13.5px}
 ol.bktips b{color:var(--indigo)}
 ol.bktips p{margin:2px 0 0;color:var(--ink)}
-#booking details,#ski details{margin-bottom:10px}
+#booking details,#ski details,#insurance details{margin-bottom:10px}
 .gearwrap{overflow-x:auto}
 table.gear{border-collapse:collapse;width:100%;font-size:13.5px}
 table.gear th,table.gear td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -231,6 +231,7 @@ footer{color:var(--muted);font-size:12px;padding-block:0 30px}
     <div class="label">旅途工具</div>
     <div id="booking"></div>
     <div id="ski"></div>
+    <div id="insurance"></div>
     <details open>
       <summary>出國行李清單（勾選會記在這支手機）</summary>
       <div class="check" id="packing"></div>
@@ -528,6 +529,52 @@ const TRIP = {
       ["新幹線行李規定整理","https://www.kkday.com/zh-tw/blog/227475/asia-japan-shinkansen-reservation"]
     ]
   },
+  insurance:{
+    title:"保險與理賠（滑雪團必看）",
+    lead:"在日本看病，外國旅客沒有健保，醫藥費要全額自付；滑雪受傷、班機延誤、行李遺失都可能發生。建議出發前（12/27 前）上網投保，涵蓋整趟 12/27–1/3（宣懿 12/30–1/3）。",
+    layers:[
+      ["旅平險（必買）","意外身故失能、傷害醫療實支實付、海外突發疾病住院／門診、海外急難救助","一般休閒滑雪（在開放雪道內）多數保單有保；競賽、表演、雪道外野雪常列為除外。各家條款不同，投保前一定要確認「滑雪」有沒有寫在除外責任裡"],
+      ["特定活動綜合保險（滑雪建議加買）","專門保運動活動：凍傷、失溫、搜救費用、撞傷別人的賠償責任","是獨立的主約，不是旅平險的附加條款。富邦、國泰都有；國泰的條款明列凍傷與失溫（要投保該醫療項目）"],
+      ["旅遊不便險（雪季建議買）","班機延誤、行李延誤或遺失、旅程取消或更改、旅行文件遺失","雪季航班容易延誤。2026 年 4 月起每人最多投保 2 張不便險"],
+      ["信用卡刷卡附贈保險（補充）","多半只有不便險（班機延誤、行李）和旅平險身故額度","通常沒有醫療給付或額度很低，不能取代旅平險；要用那張卡刷全額機票才有效，條件以發卡銀行條款為準"]
+    ],
+    picks:[
+      ["富邦產險","日本地區提供最高 ¥500 萬醫療費用代墊（不用先自己付）；部分方案可加購滑雪場關閉的票券取消補償；也有含滑雪的特定活動綜合保險"],
+      ["國泰產險","班機延誤理賠受推薦，適合雪季出國；租車玩樂型有「特殊活動取消」，雪場因業者因素關閉定額給付 NT$3,000；特定活動險明列凍傷、失溫"],
+      ["南山產險","海外緊急醫療救援（轉送）保額高，網路整理寫到 NT$300 萬，適合滑雪、登山這類高風險活動"],
+      ["新光產險","醫療保障與旅程取消、更改額度高，整體 CP 值受推薦"]
+    ],
+    picksNote:"以上是網路比較文章整理的各家特色，保費和保額每年調整，請以各家官網線上試算為準；建議比較 2–3 家後再決定。",
+    ask:[
+      "「滑雪」「單板滑雪」有沒有列在除外責任？只在開放雪道內滑有沒有保？",
+      "凍傷、失溫有沒有保？",
+      "搜救、直升機、救護車費用的額度是多少？",
+      "撞傷別人或撞壞東西的「第三人責任」有沒有保？",
+      "租來的雪板、雪鞋損壞或遺失有沒有保？（多數不保，請另外問 SNOW RENTAL 有沒有損壞補償方案）",
+      "在日本就醫能不能代墊，還是要先自己付再回台灣申請？",
+      "保險期間有沒有涵蓋整趟 12/27 出門到 1/3 回到家？"
+    ],
+    claim:[
+      "受傷時：先找雪場巡邏隊（ゲレンデのパトロール）或救護站，請他們開事故證明",
+      "就醫時：拿診斷證明書（英文或日文）、醫療收據正本、明細；處方藥收據也要留",
+      "行李遺失或延誤：在機場向航空公司申請「行李事故報告（PIR）」",
+      "班機延誤：向航空公司索取延誤證明，保留額外花費的收據",
+      "東西被偷：到當地派出所（交番）報案，拿報案證明",
+      "回台灣後：準備護照影本、登機證或電子機票、所有證明和收據，向保險公司申請理賠（多數有期限，越早越好）",
+      "保單號碼和保險公司的海外急難救助電話，填到下方「導遊與緊急聯絡」，同時存在手機"
+    ],
+    sources:[
+      ["滑雪保險怎麼買？旅平險有賠嗎？（InsFeel）","https://www.insfeel.com.tw/article/%E6%BB%91%E9%9B%AA-%E4%BF%9D%E9%9A%AA-%E6%8E%A8%E8%96%A6"],
+      ["台灣人能買的滑雪保險（Jojo 滑雪教練）","https://www.jojo-snowboard.com/articles/ski-insurance-taiwan"],
+      ["滑雪用的特定活動險推薦（finfo）","https://finfo.tw/posts/16148"],
+      ["滑雪保險指南（澄野 junya）","https://junyaski.com/ski-insurance-guide/"],
+      ["國泰旅平險、不便險方案整理","https://insurance.icard.ai/%E6%97%85%E9%81%8A%E9%9A%AA/%E5%9C%8B%E6%B3%B0%E7%94%A2%E9%9A%AA%E6%97%85%E5%B9%B3%E9%9A%AA"],
+      ["日本旅平險 14 家比較（UpToGo）","https://uptogo.com.tw/%E6%97%85%E9%81%8A/%E6%97%A5%E6%9C%AC%E6%97%85%E5%B9%B3%E9%9A%AA%E6%8E%A8%E8%96%A6%E5%93%AA%E4%B8%80%E5%AE%B6%EF%BC%9F/"],
+      ["刷卡附贈險、旅平險、不便險（SnowFun）","https://www.snowfun.com.tw/articles/%E5%8E%BB%E6%97%A5%E6%9C%AC%E6%BB%91%E9%9B%AA%E8%A6%81%E8%B2%B7%E7%9A%84%E6%97%85%E5%B9%B3%E9%9A%AA%E5%8F%8A%E4%B8%8D%E4%BE%BF%E9%9A%AA"],
+      ["海外滑雪留意除外責任（聯合新聞網）","https://udn.com/news/story/7239/9257553"],
+      ["2026 旅平險、不便險推薦（InsFeel）","https://www.insfeel.com.tw/article/%E6%97%85%E5%B9%B3%E9%9A%AA-%E6%97%85%E9%81%8A%E4%B8%8D%E4%BE%BF%E9%9A%AA-%E6%8E%A8%E8%96%A6"]
+    ]
+  },
   ski:{
     title:"滑雪團資料（5 人）",
     rental:{name:"SNOW RENTAL（在飯店旁邊）", note:"5 人分 3 筆訂單，租 2 天（12/28–12/29）。12/27 約 17:00 在越後湯澤站由店家接送，約 18:00 在門市領雪具、試穿，領完走去飯店。店家已確認「2026/12/27 17:00，5 位大人含行李」，接送聯絡人是楊庚羲。"},
@@ -552,7 +599,7 @@ const TRIP = {
       "護照（效期 6 個月以上）",
       "簽證（台灣護照短期觀光免簽，不用辦）",
       "Visit Japan Web 入境 QR Code",
-      "海外旅遊保險單",
+      "旅平險、特定活動險、不便險保單（號碼和急難救助電話存手機）",
       "飯店訂單（Angel Resort、名鐵 Inn）",
       "登機證（紙本或電子）",
       "Angel Resort MyPage 登記 QR Code",
@@ -1093,8 +1140,30 @@ function renderSki(){
   dt.append(body); box.append(dt);
 }
 
+function renderInsurance(){
+  const k = TRIP.insurance, box = $("#insurance"); if (!k || !box) return;
+  box.replaceChildren();
+  const dt = el("details"); dt.append(el("summary",null,k.title));
+  const body = el("div","bk");
+  body.append(el("p","twarn",k.lead));
+  body.append(el("div","label","建議的保障組合"));
+  k.layers.forEach(([n,c,note])=>{ const r=el("div","bkrow"); r.append(el("b",null,n), el("small",null,"保障："+c), el("small",null,note)); body.append(r); });
+  body.append(el("div","label","各家特色（網路比較整理）"));
+  const pk = el("ol","bktips"); k.picks.forEach(([t,d])=>{ const li=el("li"); li.append(el("b",null,t), el("p",null,d)); pk.append(li); }); body.append(pk);
+  body.append(el("p","apnote",k.picksNote));
+  body.append(el("div","label","投保前要問清楚"));
+  const ul = el("ul","glist"); k.ask.forEach(t=>ul.append(el("li",null,t))); body.append(ul);
+  body.append(el("div","label","出事時怎麼準備理賠"));
+  const ul2 = el("ul","glist"); k.claim.forEach(t=>ul2.append(el("li",null,t))); body.append(ul2);
+  const src = el("p","snote"); src.append(document.createTextNode("資料來源（2026/12/2 查詢；理賠以各保險公司條款為準）："));
+  k.sources.forEach(([t,u],i)=>{ const a=el("a",null,t); a.href=u; a.target="_blank"; a.rel="noopener"; if (i) src.append(document.createTextNode("、")); src.append(a); });
+  body.append(src);
+  dt.append(body); box.append(dt);
+}
+
 function renderTools(){
   renderBooking();
+  renderInsurance();
   renderSki();
   const done = store.get("yz-packing") || {};
   const box = $("#packing"); box.replaceChildren();
