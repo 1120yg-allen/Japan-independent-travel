@@ -357,6 +357,7 @@ const TRIP = {
         ],
         plan:[
           ["09:35","搭飯店接駁車到越後湯澤站","飯店發車約 9:35・9:50・10:05"],
+          ["約 10:00","從車站走到湯澤高原纜車","步行約 8 分；纜車冬季 12 月中旬到 3 月下旬營運"],
           ["10:00–12:00","湯澤高原ロープウェイ、雪遊公園","車站走約 10 分。纜車上到標高約 1,000m 看雪景；去年冬季 8:40–17:00 運行，今年營業日以官網為準"],
           ["12:00","午餐：中野屋へぎそば","車站東口步行 1 分"],
           ["13:30–16:00","ぽんしゅ館：日本酒試飲＋酒風呂","車站內；試飲 9:30–19:00、酒風呂 10:30–18:00（時期會變動）"],
@@ -366,7 +367,8 @@ const TRIP = {
         spots:[
           {cat:"酒", name:"ぽんしゅ館 越後湯澤驛店", note:"新潟各酒藏的日本酒自助試飲、酒風呂溫泉，就在車站裡", q:"ぽんしゅ館 越後湯沢"},
           {cat:"雪景", name:"湯澤高原 パノラマパーク", note:"大型纜車上山；雪遊公園適合不滑雪的人玩雪", q:"湯沢高原 ロープウェイ"},
-          {cat:"吃", name:"中野屋 湯沢本店", note:"新潟名物へぎそば", q:"中野屋 湯沢本店"},
+          {cat:"吃", name:"中野屋 湯沢本店", note:"新潟名物へぎそば；11:00–20:00、週四公休（部落格資料）", q:"中野屋 湯沢本店"},
+          {cat:"吃", name:"湯沢釜蔵（居酒屋）", note:"Yahoo!地圖評分 3.99（24 則）；晚餐選擇，年末營業請先確認", q:"湯沢釜蔵"},
           {cat:"文化", name:"雪國館（湯澤町歷史民俗資料館）", note:"川端康成《雪國》的舞台，雨雪天也能逛", q:"雪国館 湯沢"}
         ],
         sources:[
@@ -396,6 +398,18 @@ const TRIP = {
       ],
       transit:{
         title:"備案：雪不夠時的行程（12/29）",
+        transport:[
+          {name:"雪國豪雪ライナー（冬季直達巴士）", tag:"最方便", time:"直達隧道口",
+           how:"越後湯澤站 ↔ 清津峽溪谷隧道 ↔ 松之山溫泉的冬季巴士，大人小孩同價 ¥2,500，要事前預約。",
+           warn:"去年 12/27–1/4 每天行駛，今年班表還沒公布；12/26 的排程會再查一次。",
+           links:[["雪國豪雪ライナー（新潟觀光）","https://niigata-kankou.or.jp/traffic/detail_44029.html"]]},
+          {name:"路線巴士", tag:"最便宜", time:"約 25 分＋步行 30 分",
+           how:"越後湯澤站搭往森宮野原的急行巴士，在「清津峡入口」下車，再沿雪路走約 30 分。",
+           warn:"冬天雪路難走，班次也少，資料可能過時；去之前查最新時刻。"},
+          {name:"包車計程車", tag:"5 人可分攤", time:"湯澤出發",
+           how:"新潟觀光網站列的價格：普通車（4 人座）1.5 小時 ¥12,450、2 小時 ¥16,600、3 小時 ¥24,900，每延長 30 分加 ¥4,150。5 個人要包大型計程車（8–9 人座），或叫 2 台。",
+           links:[["清津峽包車計程車（新潟觀光）","https://niigata-kankou.or.jp/spot/detail_45242.html"]]}
+        ],
         plan:[
           ["09:00","越後湯澤站出發往清津峽","路線巴士約 25 分，但下車後要走 30 分以上雪路；冬季有直達隧道口的「雪國豪雪ライナー」，去年 12/27–1/4 每天行駛，今年班表未公布。5 人搭計程車也可以考慮"],
           ["09:30–11:30","清津峽溪谷隧道","日本三大峽谷之一，隧道盡頭的倒影很有名。冬季 9:00–16:00（15:30 最後入場），大雪時可能臨時休館或縮短時間；冬季門票 ¥1,000"],
@@ -406,7 +420,8 @@ const TRIP = {
         ],
         spots:[
           {cat:"峽谷", name:"清津峽溪谷隧道", note:"冬季 9:00–16:00，大雪可能休館；出發前看官網", q:"清津峡渓谷トンネル"},
-          {cat:"溫泉", name:"ぽんしゅ館 酒風呂", note:"車站內的日本酒溫泉", q:"ぽんしゅ館 酒風呂"}
+          {cat:"溫泉", name:"ぽんしゅ館 酒風呂", note:"車站內的日本酒溫泉", q:"ぽんしゅ館 酒風呂"},
+          {cat:"酒藏", name:"八海山雪室（魚沼の里）", note:"另一個選項：10:00–17:00，只有元旦休息；免費的雪中貯藏庫導覽（當天報名）。JR 上越線「五日町」站搭計程車約 10 分", q:"八海山雪室"}
         ],
         sources:[
           ["かぐら暫停營業（新潟日報）","https://www.niigata-nippo.co.jp/articles/-/956221"],
@@ -457,6 +472,20 @@ const TRIP = {
            links:[["飯店官網接駁車時刻","https://www.angel-hotels.com/angelresort-yuzawa/access/"]]}
         ]
       },
+      eats:{label:"一休評分 3.5 以上的餐廳：浜松町・大門（飯店附近）", list:[
+        {title:"一休.com 評分（搜尋時的數字，訂位前請再看一次）", note:"一休.com 會擋程式讀取，以下是搜尋引擎抓到的一休頁面數字，不是即時的。年末年始（12/30–1/3）很多店休息，一定要先在一休頁面看營業日。",
+         spots:[
+           {cat:"4.77", name:"Intuition Seto-Umi（法國料理，大門）", note:"一休評分 4.77・午餐", q:"Intuition Seto-Umi 大門", url:"https://restaurant.ikyu.com/s-0033/lunch/"},
+           {cat:"4.70", name:"肉牛寿司×しゃぶ焼肉 2+9（にたすきゅう）", note:"一休評分 4.70・浜松町晚餐人氣前段", q:"肉牛寿司 しゃぶ焼肉 2+9 浜松町", url:"https://restaurant.ikyu.com/s-0138/dinner/"},
+           {cat:"4.56", name:"ザ ダイニング／芝パークホテル", note:"一休評分 4.56・飯店餐廳，年末比較可能營業", q:"芝パークホテル ザ ダイニング", url:"https://restaurant.ikyu.com/s-0033/lunch/"},
+           {cat:"4.50", name:"La Cucina del Nacchero（義大利料理）", note:"一休評分 4.50・午餐", q:"La Cucina del Nacchero 浜松町", url:"https://restaurant.ikyu.com/s-0138/lunch/"},
+           {cat:"4.50", name:"Bar de Espana Mon（西班牙料理）", note:"一休評分 4.50", q:"Bar de Espana Mon 浜松町", url:"https://restaurant.ikyu.com/s-0033/lunch/"},
+           {cat:"4.41", name:"ラ・プロヴァンス／インターコンチネンタル東京ベイ", note:"一休評分 4.41・飯店餐廳，竹芝", q:"ラ・プロヴァンス インターコンチネンタル東京ベイ", url:"https://restaurant.ikyu.com/s-0033/lunch/"},
+           {cat:"4.38", name:"浜松町 個室蟹割烹 蟹門", note:"一休評分 4.38・螃蟹料理", q:"個室蟹割烹 蟹門 浜松町", url:"https://restaurant.ikyu.com/s-spot135/dinner/"},
+           {cat:"4.13", name:"天ぷら・創作和食 吟和", note:"一休評分 4.13", q:"天ぷら 吟和 浜松町", url:"https://restaurant.ikyu.com/s-spot135/dinner/"},
+           {cat:"3.88", name:"Trattoria Cicci Fantastico", note:"一休評分 3.88・義大利料理", q:"Trattoria Cicci Fantastico 大門", url:"https://restaurant.ikyu.com/s-0033/lunch/"}
+         ]}
+      ]},
       hotel:{key:"hm", lat:35.65794, lon:139.75566, name:"名鐵 Inn 浜松町（名鉄イン浜松町）", tel:"03-5472-3434（從台灣撥 +81-3-5472-3434）", note:"東京都港區浜松町 1-19-14。JR・單軌電車「浜松町」站北口步行約 4 分；都營地鐵「大門」站 A2 出口步行約 2 分。入住 12/30 15:00 起，退房 1/3 10:00 前；標準雙人房、禁菸；住宿稅每人每晚在櫃台另付；沒有停車場。"} },
 
     { date:"2026-12-31", title:"澀谷 &TEAM CAFE・除夕", route:"浜松町 → 澀谷 SHIBUYA109 → 逛街 → 浜松町 → 增上寺",
@@ -478,6 +507,20 @@ const TRIP = {
         ["深夜","跨年初詣","大殿除夕整晚開放到元旦 17:30，可以接著參拜；隔天要去迪士尼，別待太晚",""],
         ["","年末年始提醒","12/31–1/3 不少餐廳、商店休息或縮短營業，想去的店請先查；整理見頁面下方「年末年始吃飯攻略」","注意"]
       ],
+      eats:{label:"一休評分 3.5 以上的餐廳：銀座・澀谷", list:[
+        {title:"銀座（12/31 下午、1/2 初賣時可去）", note:"一休有「年末年始營業」專區，可以只看過年有開的店。評分是搜尋時的數字。",
+         spots:[
+           {cat:"專區", name:"一休：銀座年末年始營業的餐廳", note:"一休頁面列出 38 間年末年始有營業的店，訂位前從這裡挑最保險", q:"銀座", url:"https://restaurant.ikyu.com/t/s1177-%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E5%96%B6%E6%A5%AD/tokyo/009/0022/"},
+           {cat:"4.80", name:"銀座稲葉", note:"一休評分 4.80（評論只有 5 則，參考用）", q:"銀座稲葉", url:"https://restaurant.ikyu.com/s-0022/dinner/"},
+           {cat:"4.38", name:"肉料理 KOJIRO", note:"一休評分 4.38", q:"肉料理 KOJIRO 銀座", url:"https://restaurant.ikyu.com/s-0022/dinner/"},
+           {cat:"4.32", name:"鉄板焼 銀明翠 GINZA", note:"一休評分 4.32", q:"銀明翠 GINZA", url:"https://restaurant.ikyu.com/s-0022/dinner/"},
+           {cat:"年末", name:"ろばた 銀座本店", note:"一休頁面寫有年末年始限定晚餐套餐（評分未查到）", q:"ろばた 銀座本店", url:"https://restaurant.ikyu.com/t/s1177-%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E5%96%B6%E6%A5%AD/tokyo/009/0022/"}
+         ]},
+        {title:"澀谷", note:"查到評分高的澀谷店家多半年末年始休息，例如近江うし焼肉 にくTATSU 澀谷店（4.39）定休日寫年末年始，所以不列入。",
+         spots:[
+           {cat:"專區", name:"一休：東京年末年始營業的餐廳", note:"全東京過年有開的餐廳", q:"東京", url:"https://restaurant.ikyu.com/t/s1177-%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E5%96%B6%E6%A5%AD/tokyo/"}
+         ]}
+      ]},
       hotel:{key:"hm", lat:35.65794, lon:139.75566, name:"名鐵 Inn 浜松町（續住）"} },
 
     { date:"2027-01-01", title:"東京迪士尼樂園・元旦（你和宣懿）", route:"浜松町 → 東京站 → JR 京葉線 → 舞浜",
@@ -989,10 +1032,10 @@ function airportSection(list, label){
     const ul = el("ul","spots");
     b.spots.forEach(sp=>{
       const li=el("li"); const a=el("a");
-      a.href=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(sp.q)}`; a.target="_blank"; a.rel="noopener";
+      a.href = sp.url || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(sp.q)}`; a.target="_blank"; a.rel="noopener";
       a.append(el("span","scat",sp.cat));
       const bd=el("span","sbody"); bd.append(el("b",null,sp.name), el("small",null,sp.note));
-      a.append(bd, el("span","go","地圖 ›"));
+      a.append(bd, el("span","go", sp.url ? "一休 ›" : "地圖 ›"));
       li.append(a); ul.append(li);
     });
     box.append(ul);
