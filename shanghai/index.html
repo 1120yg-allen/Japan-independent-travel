@@ -298,7 +298,7 @@ const TRIP = {
            warn:"要轉乘、上下樓梯，對長輩比較累。"}
         ]
       },
-      hotel:{key:"sh", lat:31.2297, lon:121.5148, approx:"地圖中心依張楊路 655 號推估（第一八佰伴東側）", name:"如家精選飯店（上海第一八佰伴世紀大道地鐵站店）", tel:"+86-21-50399888", note:"上海浦東新區張楊路 655 號 5 樓。入住 12/17 14:30 後，退房 12/21 14:00 前；高級雙床房（2 張單人床），不含早餐。給司機看：如家精选酒店（上海第一八佰伴世纪大道地铁站店）浦东新区张杨路655号。"} },
+      hotel:{key:"sh", lat:31.2297, lon:121.5148, approx:"地圖中心依張楊路 655 號推估（第一八佰伴東側）", name:"如家精選飯店（上海第一八佰伴世紀大道地鐵站店）", qcn:"如家精选酒店 上海第一八佰伴世纪大道地铁站店", tel:"+86-21-50399888", note:"上海浦東新區張楊路 655 號 5 樓。入住 12/17 14:30 後，退房 12/21 14:00 前；高級雙床房（2 張單人床），不含早餐。給司機看：如家精选酒店（上海第一八佰伴世纪大道地铁站店）浦东新区张杨路655号。"} },
 
     { date:"2026-12-18", title:"外灘・南京東路・和平飯店晚餐", route:"外灘 → 南京東路步行街 → 和平飯店",
       places:[ {...SH, role:"全天", hour:11} ],
@@ -320,7 +320,7 @@ const TRIP = {
            {cat:"地圖", name:"和平飯店位置", note:"南京東路地鐵站走約 10 分，就在外灘", q:"和平饭店 南京东路20号"}
          ]}
       ]},
-      hotel:{key:"sh", lat:31.2297, lon:121.5148, name:"如家精選飯店 八佰伴世紀大道店（續住）", tel:"+86-21-50399888"} },
+      hotel:{key:"sh", lat:31.2297, lon:121.5148, name:"如家精選飯店 八佰伴世紀大道店（續住）", qcn:"如家精选酒店 上海第一八佰伴世纪大道地铁站店", tel:"+86-21-50399888"} },
 
     { date:"2026-12-19", title:"豫園・城隍廟（暫定）", route:"豫園 → 城隍廟 → 新天地",
       places:[ {...SH, role:"全天", hour:11} ],
@@ -331,7 +331,7 @@ const TRIP = {
         ["13:00","回飯店休息",""],
         ["16:30","新天地散步、晚餐（暫定）","石庫門老房子改建的餐廳街，路面平坦","暫定"]
       ],
-      hotel:{key:"sh", lat:31.2297, lon:121.5148, name:"如家精選飯店 八佰伴世紀大道店（續住）", tel:"+86-21-50399888"} },
+      hotel:{key:"sh", lat:31.2297, lon:121.5148, name:"如家精選飯店 八佰伴世紀大道店（續住）", qcn:"如家精选酒店 上海第一八佰伴世纪大道地铁站店", tel:"+86-21-50399888"} },
 
     { date:"2026-12-20", title:"武康路・或水鄉朱家角（暫定）", route:"二選一",
       places:[ {...SH, role:"全天", hour:11},
@@ -341,7 +341,7 @@ const TRIP = {
         ["選項 B","朱家角水鄉古鎮半日遊（暫定）","從市區搭車約 1 小時；石板路、拱橋有台階，體力夠再去","暫定"],
         ["傍晚","回飯店、整理行李","明天早上要去機場；飯店旁的八佰伴可以買伴手禮",""]
       ],
-      hotel:{key:"sh", lat:31.2297, lon:121.5148, name:"如家精選飯店 八佰伴世紀大道店（續住）", tel:"+86-21-50399888"} },
+      hotel:{key:"sh", lat:31.2297, lon:121.5148, name:"如家精選飯店 八佰伴世紀大道店（續住）", qcn:"如家精选酒店 上海第一八佰伴世纪大道地铁站店", tel:"+86-21-50399888"} },
 
     { date:"2026-12-21", title:"上海浦東 → 桃園", route:"飯店 → 浦東機場 T2 → 桃園機場 T2",
       flight:{no:"CA195 中國國航", from:"上海浦東 PVG T2", to:"桃園 TPE T2", dep:"12:00", arr:"14:00", note:"週一早上市區往機場會塞車，提早出發"},
@@ -367,6 +367,7 @@ const TRIP = {
       "人民幣現金（小額備用）、信用卡",
       "手機＋開通台灣門號國際漫遊（才能用 LINE、Google）",
       "充電線、充電頭（大陸插座多數可直接插台灣的兩腳扁插，但建議帶萬用轉接頭）",
+      "手機先裝好：高德地圖、支付寶（或微信）",
       "行動電源（≤100Wh，隨身）"]},
     {g:"衣物（上海 12 月約 4–12°C，濕冷）", items:[
       "保暖外套（防風）",
@@ -398,7 +399,8 @@ const TRIP = {
       "台胞證：入出境大陸都要用，確認還在效期內",
       "支付寶／微信支付：上海很多店只收行動支付，出發前在台灣先下載、綁定信用卡並試付一次",
       "網路：LINE、Google、Facebook 在大陸不能直接用；開台灣門號的國際漫遊，通常就能正常使用",
-      "這個網站在大陸可能打不開或很慢，出發前先在手機上打開一次，或請家人截圖每天的行程"]},
+      "這個網站在大陸可能打不開或很慢，出發前先在手機上打開一次，或請家人截圖每天的行程",
+      "地圖：在大陸用「高德地圖」最準，出發前先在手機安裝高德地圖 App；網頁上的地圖連結都會打開高德"]},
     {title:"長輩出遊小提醒", items:[
       "每天排一兩個重點就好，下午回飯店休息",
       "外出隨身帶飯店名片（有中文地址），迷路時直接給計程車司機看",
@@ -494,6 +496,12 @@ function meters(a,b,c,e){ const r=Math.PI/180, x=(e-b)*r*Math.cos((a+c)/2*r), y=
 const SVGNS = "http://www.w3.org/2000/svg";
 const sv = (tag,attrs)=>{ const e=document.createElementNS(SVGNS,tag); for (const k in attrs) e.setAttribute(k,attrs[k]); return e; };
 
+/* ---------- 地圖連結：上海用高德地圖（大陸當地最準） ---------- */
+const AMAP_SRC = "trip-note";
+const mapSearch = q => `https://uri.amap.com/search?keyword=${encodeURIComponent(q)}&city=310000&callnative=1&src=${AMAP_SRC}`;
+const mapWalk = (h, d, name) => `https://uri.amap.com/navigation?from=${h.lon},${h.lat},${encodeURIComponent("飯店")}&to=${d.lon},${d.lat},${encodeURIComponent(name)}&mode=walk&coordinate=wgs84&callnative=1&src=${AMAP_SRC}`;
+const googleSearch = q => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+
 function storeSection(h){
   const sec = el("section","block");
   sec.append(el("div","label","住宿附近超商・超市（步行 15 分內）"));
@@ -536,7 +544,7 @@ function storeSection(h){
   list.forEach((s,i)=>{
     const li = el("li");
     const a = el("a");
-    a.href = `https://www.google.com/maps/dir/?api=1&origin=${h.lat},${h.lon}&destination=${s.lat},${s.lon}&travelmode=walking`;
+    a.href = mapWalk(h, s, s.name);
     a.target = "_blank"; a.rel = "noopener";
     a.append(el("span","no num "+(s.t==="s"?"sup":"cvs"), String(i+1)));
     const body = el("span","sbody");
@@ -557,9 +565,9 @@ function storeSection(h){
   const foot = el("p","snote");
   if (!near.length) foot.append(document.createTextNode(`步行 15 分鐘內沒有找到超商，最近一間約 ${list[0] ? list[0].min : "?"} 分鐘。溫泉區晚上路暗，建議白天在休息站或超市先買好。`));
   if (h.approx) foot.append(document.createTextNode(h.approx + "。"));
-  foot.append(document.createTextNode("步行時間依直線距離估算，點店名會開啟 Google 地圖步行路線。"));
-  const more = el("a",null,"在 Google 地圖找更多附近超商");
-  more.href = `https://www.google.com/maps/search/%E3%82%B3%E3%83%B3%E3%83%93%E3%83%8B/@${h.lat},${h.lon},16z`;
+  foot.append(document.createTextNode("步行時間依直線距離估算，點店名會開啟高德地圖步行路線。"));
+  const more = el("a",null,"在高德地圖找飯店附近的便利店");
+  more.href = mapSearch("张杨路 便利店");
   more.target = "_blank"; more.rel = "noopener";
   foot.append(document.createTextNode(" "), more);
   sec.append(foot);
@@ -612,7 +620,7 @@ function freeSection(f){
   const ul = el("ul","spots");
   f.spots.forEach(sp=>{
     const li=el("li"); const a=el("a");
-    a.href=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(sp.q)}`; a.target="_blank"; a.rel="noopener";
+    a.href=mapSearch(sp.qcn || sp.q); a.target="_blank"; a.rel="noopener";
     a.append(el("span","scat",sp.cat));
     const b=el("span","sbody"); b.append(el("b",null,sp.name), el("small",null,sp.note));
     a.append(b, el("span","go","地圖 ›"));
@@ -640,7 +648,7 @@ function airportSection(list, label){
     const ul = el("ul","spots");
     b.spots.forEach(sp=>{
       const li=el("li"); const a=el("a");
-      a.href = sp.url || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(sp.q)}`; a.target="_blank"; a.rel="noopener";
+      a.href = sp.url || mapSearch(sp.qcn || sp.q); a.target="_blank"; a.rel="noopener";
       a.append(el("span","scat",sp.cat));
       const bd=el("span","sbody"); bd.append(el("b",null,sp.name), el("small",null,sp.note));
       a.append(bd, el("span","go", sp.url ? "一休 ›" : "地圖 ›"));
@@ -799,8 +807,9 @@ function renderDay(){
     if (d.hotel.tel) h.append(el("div","num",`電話 ${d.hotel.tel}` + (d.hotel.intl?`（從台灣撥 ${d.hotel.intl}）`:"")));
     if (d.hotel.note) h.append(el("div","alts",d.hotel.note));
     if (d.hotel.alts && d.hotel.alts.length){ const al=el("div","alts"); al.append(el("small",null,"或以下同級："+d.hotel.alts.join("、"))); h.append(al); }
-    const a = el("a",null,"在 Google 地圖開啟"); a.href=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.hotel.name)}`; a.target="_blank"; a.rel="noopener";
-    const line = el("div"); line.append(a); h.append(line);
+    const a = el("a",null,"在高德地圖開啟"); a.href=mapSearch(d.hotel.qcn || d.hotel.name); a.target="_blank"; a.rel="noopener";
+    const g = el("a",null,"Google 地圖"); g.href=googleSearch(d.hotel.qcn || d.hotel.name); g.target="_blank"; g.rel="noopener";
+    const line = el("div"); line.append(a, document.createTextNode("・"), g); h.append(line);
     hsec.append(h); m.append(hsec);
     if (d.hotel.lat) m.append(storeSection(d.hotel));
   }
