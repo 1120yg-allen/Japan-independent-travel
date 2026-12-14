@@ -1,0 +1,912 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#23406b">
+<meta property="og:title" content="上海之旅">
+<meta property="og:description" content="12/17–12/21 長輩與阿姨的上海之旅：航班、飯店、交通、每日天氣穿搭">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px;-webkit-text-size-adjust:100%}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>上海旅帖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: phone-first single column; sticky day strip; each day = weather band + timeline */
+:root{
+  --bg:#f3f6fa; --surface:#ffffff; --ink:#16263d; --muted:#5b6b80; --line:#dbe3ee;
+  --indigo:#23406b; --ice:#e3edf8; --accent:#2f6fb3; --warm:#b7791f; --warm-bg:#fbf1de;
+  --rain:#2b7a9b; --snow:#5a6fa8; --ok:#2f7d55;
+  --font-body:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+  --font-num:"Space Grotesk","Noto Sans TC",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1622; --surface:#172131; --ink:#e6edf6; --muted:#9aabc0; --line:#27354a;
+  --indigo:#9cc0ee; --ice:#1d2b40; --accent:#7fb2ec; --warm:#e0b062; --warm-bg:#2d2414;
+  --rain:#6cc0de; --snow:#a9b8ec; --ok:#6cc89a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1622; --surface:#172131; --ink:#e6edf6; --muted:#9aabc0; --line:#27354a;
+  --indigo:#9cc0ee; --ice:#1d2b40; --accent:#7fb2ec; --warm:#e0b062; --warm-bg:#2d2414;
+  --rain:#6cc0de; --snow:#a9b8ec; --ok:#6cc89a; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:560px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+h1,h2,h3{text-wrap:balance;margin:0}
+.num{font-family:var(--font-num);font-variant-numeric:tabular-nums}
+
+/* header */
+header.top{padding-block:20px 12px}
+.eyebrow{font-size:12px;letter-spacing:.08em;color:var(--muted)}
+h1{font-size:26px;font-weight:700;color:var(--indigo);margin-top:2px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font-size:13px;margin-top:6px}
+.count{margin-top:12px;display:flex;align-items:baseline;gap:8px;background:var(--ice);border-radius:12px;padding:10px 14px}
+.count b{font-size:28px;color:var(--indigo)}
+.sample{margin-top:10px;font-size:12.5px;color:var(--warm);background:var(--warm-bg);border-radius:8px;padding:6px 10px}
+
+/* day strip */
+nav.days{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.strip{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip button{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:6px 12px;font:inherit;cursor:pointer;text-align:left;line-height:1.25}
+.strip button small{display:block;font-size:11px;color:var(--muted)}
+.strip button[aria-selected="true"]{background:var(--indigo);border-color:var(--indigo);color:var(--bg)}
+.strip button[aria-selected="true"] small{color:var(--bg);opacity:.8}
+.strip .today-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--warm);margin-left:4px;vertical-align:middle}
+
+main{padding-block:16px 40px;display:grid;gap:22px}
+.dayhead h2{font-size:21px}
+.dayhead .route{color:var(--muted);font-size:13.5px;margin-top:2px}
+
+section.block{display:grid;gap:10px}
+.label{font-size:12px;letter-spacing:.08em;color:var(--muted);font-weight:500}
+
+/* weather cards */
+.wx{display:grid;gap:10px}
+.wcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:8px}
+.wtop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.wplace{min-width:0}
+.wplace .role{font-size:11.5px;color:var(--muted)}
+.wplace .name{font-weight:700;font-size:15.5px}
+.wtemp{text-align:right;flex:0 0 auto}
+.wtemp .t{font-size:24px;font-weight:700;color:var(--indigo);line-height:1.1}
+.wtemp .t span{color:var(--muted);font-weight:500}
+.wtemp .c{font-size:12.5px;color:var(--muted)}
+.wrow{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;border-radius:999px;padding:2px 9px;background:var(--ice);color:var(--ink)}
+.chip.rain{color:var(--rain)} .chip.snow{color:var(--snow)} .chip.warn{background:var(--warm-bg);color:var(--warm)}
+.src{font-size:11.5px;color:var(--muted)}
+.wear{border-top:1px dashed var(--line);padding-top:8px;font-size:13.5px}
+.wear b{color:var(--indigo)}
+.links{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px}
+
+/* outfit summary */
+.outfit{background:var(--warm-bg);border-radius:14px;padding:12px 14px;font-size:14px}
+.outfit h3{font-size:14px;color:var(--warm);margin-bottom:4px}
+.outfit ul{margin:0;padding-left:1.2em}
+
+/* timeline */
+ol.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+ol.tl li{display:grid;grid-template-columns:62px 1fr;gap:10px;padding-block:9px;border-bottom:1px solid var(--line)}
+ol.tl li:last-child{border-bottom:0}
+.tm{font-family:var(--font-num);color:var(--accent);font-weight:700;font-size:14px}
+.ev{min-width:0}
+.ev b{font-weight:700}
+.ev p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+.ev .tag{font-size:11px;border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-left:6px;color:var(--muted);white-space:nowrap}
+
+.flight{background:var(--indigo);color:var(--bg);border-radius:14px;padding:12px 16px;display:grid;gap:4px}
+.frow{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:end}
+.frow small{display:block;font-size:12px;opacity:.85}
+.frow b{font-size:26px;line-height:1.1}
+.fmid{display:grid;gap:2px;text-align:center;font-size:12.5px;padding-bottom:6px}
+.fmid i{display:block;height:1px;background:currentColor;opacity:.5}
+.flight p{margin:0;font-size:12.5px;opacity:.85}
+.ev .tag.todo{background:var(--ice);color:var(--accent);border-color:transparent}
+.ev .tag.warn{background:var(--warm-bg);color:var(--warm);border-color:transparent}
+ol.tl li.caution .tm{color:var(--warm)}
+.stores{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px}
+@media (min-width:520px){.stores{grid-template-columns:200px minmax(0,1fr)}}
+.mapwrap{display:grid;gap:6px;justify-items:center;align-content:start}
+.smap{width:100%;max-width:230px;height:auto;background:var(--ice);border-radius:50%}
+.smap .ring{fill:none;stroke:var(--accent);stroke-opacity:.4;stroke-dasharray:3 4}
+.smap .ringlabel{font:10px var(--font-num);fill:var(--muted)}
+.smap .hotelpin{fill:var(--warm);stroke:var(--surface);stroke-width:2}
+.smap .dot{cursor:pointer}
+.smap .dot circle{stroke:var(--surface);stroke-width:2}
+.smap .dot text{font:700 10px var(--font-num);fill:var(--surface);pointer-events:none}
+.smap .cvs circle{fill:var(--accent)}
+.smap .sup circle{fill:var(--ok)}
+.smap .dot.on circle{stroke:var(--ink);stroke-width:2.5}
+.legend{display:flex;gap:10px;font-size:11.5px;color:var(--muted)}
+.lg::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.lg.cvs::before{background:var(--accent)}
+.lg.sup::before{background:var(--ok)}
+.lg.htl::before{background:var(--warm);border-radius:2px}
+ol.slist{list-style:none;margin:0;padding:0;display:grid;gap:2px;max-height:320px;overflow-y:auto;align-content:start}
+ol.slist a{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 6px;border-radius:8px;text-decoration:none;color:var(--ink)}
+ol.slist li.on a,ol.slist a:hover{background:var(--ice)}
+.slist .no{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--surface)}
+.slist .no.cvs{background:var(--accent)}
+.slist .no.sup{background:var(--ok)}
+.sbody{display:grid;min-width:0}
+.sbody b{font-size:14px;overflow-wrap:anywhere}
+.sbody small{font-size:12px;color:var(--muted)}
+.sbody small.h24{color:var(--ok);font-weight:500}
+.slist .go{font-size:12px;color:var(--accent);white-space:nowrap}
+.snote{margin:0;font-size:12.5px;color:var(--muted)}
+
+.tgrid{display:grid;gap:10px}
+.tcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:4px;font-size:13.5px}
+.tcard p{margin:0}
+.thead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.thead b{font-size:15.5px;color:var(--indigo)}
+.ttag{font-size:11.5px;border-radius:999px;padding:1px 9px;background:var(--ice);color:var(--accent);white-space:nowrap}
+.ttime{font-size:18px;font-weight:700;color:var(--ink)}
+.twarn{color:var(--warm);background:var(--warm-bg);border-radius:8px;padding:6px 9px;font-size:12.5px}
+.tcard a{font-size:13px}
+.ttimes{margin:4px 0;display:grid;gap:2px}
+.ttimes dt{font-size:12px;color:var(--muted)}
+.ttimes dd{margin:0 0 6px;font-weight:700;color:var(--indigo);line-height:1.5}
+.driver{background:var(--indigo);color:var(--bg);border-radius:14px;padding:12px 14px;display:grid;gap:4px}
+.driver small{font-size:12px;opacity:.85}
+.driver b{font-size:16px;line-height:1.5}
+.driver button{justify-self:start;margin-top:4px}
+ul.spots{list-style:none;margin:0;padding:0;display:grid;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px}
+ul.spots a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px;border-radius:8px;text-decoration:none;color:var(--ink)}
+ul.spots a:hover{background:var(--ice)}
+.scat{font-size:11.5px;font-weight:700;color:var(--accent);background:var(--ice);border-radius:6px;padding:2px 7px}
+ul.spots .go{font-size:12px;color:var(--accent);white-space:nowrap}
+
+.apbox{display:grid;gap:8px}
+.apbox+.apbox{margin-top:8px}
+.apbox h3{font-size:15px;color:var(--indigo)}
+.apnote{margin:0;font-size:13px;color:var(--muted)}
+.apbox ul.spots{background:var(--surface)}
+.bk{display:grid;gap:10px;margin-top:8px}
+.bk .twarn{margin:0}
+.bksale{display:grid;gap:6px}
+.bkrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center;background:var(--ice);border-radius:10px;padding:8px 10px}
+.bkrow b{font-size:14px}
+.bkrow small{grid-column:1/-1;font-size:12px;color:var(--muted)}
+.bklinks{display:grid;gap:6px}
+.bkbtn{display:block;background:var(--indigo);color:var(--bg);text-decoration:none;border-radius:10px;padding:10px 12px;font-weight:700;font-size:14px}
+.bkstatus{margin:0;font-weight:700;color:var(--indigo);background:var(--ice);border-radius:8px;padding:8px 10px;font-size:13.5px}
+ol.bksteps{margin:0;padding-left:1.4em;display:grid;gap:8px;font-size:13.5px}
+ol.bksteps b{color:var(--ink)}
+ol.bksteps p{margin:2px 0 0;color:var(--muted)}
+ol.bktips{margin:0;padding-left:1.3em;display:grid;gap:8px;font-size:13.5px}
+ol.bktips b{color:var(--indigo)}
+ol.bktips p{margin:2px 0 0;color:var(--ink)}
+#booking details,#ski details,#insurance details{margin-bottom:10px}
+.gearwrap{overflow-x:auto}
+table.gear{border-collapse:collapse;width:100%;font-size:13.5px}
+table.gear th,table.gear td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.gear th{font-size:12px;color:var(--muted);font-weight:500}
+.alts{margin-top:4px;color:var(--muted);line-height:1.5}
+.hotel,.meals{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px}
+.hotel b{font-size:15px}
+.meals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.meals div small{display:block;color:var(--muted);font-size:11.5px}
+
+/* toolbox */
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+details+details,#guides details,#guides+details{margin-top:10px}
+.glist{margin:8px 0 0;padding-left:1.2em;font-size:14px;display:grid;gap:4px}
+summary{cursor:pointer;font-weight:700;color:var(--indigo)}
+.check{display:grid;gap:6px;margin-top:8px}
+.pkgroup{font-size:12.5px;font-weight:700;color:var(--indigo);margin-top:8px}
+.pkprog{margin:0;font-size:12.5px;color:var(--muted)}
+.check label{display:flex;gap:8px;align-items:center;font-size:14px}
+.check input{width:18px;height:18px;accent-color:var(--accent)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin-top:8px;font-size:14px}
+.kv dt{color:var(--muted)} .kv dd{margin:0}
+button.refresh{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:8px;padding:4px 10px;cursor:pointer}
+footer{color:var(--muted);font-size:12px;padding-block:0 30px}
+@media (prefers-reduced-motion:no-preference){.wcard{transition:border-color .2s}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow" id="tripEyebrow"></div>
+    <h1 id="tripTitle"></h1>
+    <div class="meta" id="tripMeta"></div>
+    <div class="count" id="countdown"></div>
+    <div class="sample" id="sampleNote"></div>
+  </header>
+</div>
+
+<nav class="days" aria-label="行程日">
+  <div class="wrap"><div class="strip" id="strip" role="tablist"></div></div>
+</nav>
+
+<div class="wrap">
+  <main id="day"></main>
+
+  <section class="block" style="padding-bottom:24px">
+    <div class="label">旅途工具</div>
+    <div id="booking"></div>
+    <div id="ski"></div>
+    <div id="insurance"></div>
+    <details open>
+      <summary>出國行李清單（勾選會記在這支手機）</summary>
+      <div class="check" id="packing"></div>
+    </details>
+    <div id="guides"></div>
+    <details>
+      <summary>導遊與緊急聯絡</summary>
+      <dl class="kv" id="contacts"></dl>
+    </details>
+    <details>
+      <summary>天氣資料說明</summary>
+      <p style="font-size:13.5px;margin:8px 0 0">日本各地點使用日本氣象廳（JMA）預報模型，台灣使用全球整合模型，資料經 Open-Meteo 取得，每次開啟自動更新。預報通常只涵蓋未來 7–10 天，更遠的日子會先顯示 12 月平年值（1991–2020 氣候平均，約略值）。出發前一晚請再點「重新整理天氣」。</p>
+      <p style="margin:8px 0 0"><button class="refresh" id="refresh" type="button">重新整理天氣</button> <span class="src" id="fetchState"></span></p>
+    </details>
+  </section>
+  <footer>行程為暫定草稿，景點與營業時間以現場公告為準。</footer>
+</div>
+
+<script>
+/* ====== 行程資料：收到新版行程時只需修改這一段 ====== */
+const TW_LINKS = [["中央氣象署 桃園","https://www.cwa.gov.tw/V8/C/W/County/County.html?CID=68"]];
+const SH_LINKS = [["中國天氣網 上海","http://www.weather.com.cn/weather/101020100.shtml"]];
+const SH = {role:"飯店一帶", name:"浦東・世紀大道（飯店）", lat:31.2297, lon:121.5148, tz:"Asia/Shanghai", tw:true, normal:[12,4], links:SH_LINKS};
+const TRIP = {
+  title: "上海之旅",
+  eyebrow: "SHANGHAI · 長輩與阿姨",
+  version: "飯店已訂・景點為暫定建議",
+  agency: "自由行",
+  start: "2026-12-17",
+  pax: "長輩與阿姨 2 人",
+  days: [
+    { date:"2026-12-17", title:"桃園 → 上海浦東", route:"桃園機場 T2 → 上海浦東機場 T2 → 飯店",
+      flight:{no:"CA196 中國國航", from:"桃園 TPE T2", to:"上海浦東 PVG T2", dep:"15:05", arr:"17:10", note:"台灣和上海同時區，不用調手錶｜入境請用台胞證"},
+      places:[
+        {role:"出發", name:"桃園機場", lat:25.0777, lon:121.2328, tz:"Asia/Taipei", tw:true, hour:13, normal:[21,15], links:TW_LINKS},
+        {role:"抵達 17:10", name:"上海浦東機場", lat:31.1443, lon:121.8083, tz:"Asia/Shanghai", tw:true, hour:17, normal:[11,4], links:SH_LINKS},
+        {...SH, role:"晚上・市區", hour:20}
+      ],
+      items:[
+        ["13:05","桃園機場第二航廈報到","起飛前 2 小時；中國國航櫃檯",""],
+        ["15:05","CA196 桃園 → 上海浦東","飛行約 2 小時",""],
+        ["17:10","抵達浦東機場 T2","入境用台胞證；領行李約 40–60 分",""],
+        ["約 18:15","搭計程車到飯店（建議）","飯店在浦東世紀大道，離機場比市中心近。計程車約 40–60 分，傍晚尖峰會更久；車資以跳表為準","注意"],
+        ["晚上","入住、在飯店附近吃晚餐","旁邊就是第一八佰伴百貨，附近有超市和全家；早點休息",""]
+      ],
+      transit:{
+        title:"交通：浦東機場 → 飯店（浦東・世紀大道）",
+        transport:[
+          {name:"計程車（推薦）", tag:"最省力", time:"約 40–60 分",
+           how:"在入境大廳跟著「出租車／Taxi」指標到排班處排隊，把飯店的中文名稱和地址給司機看。",
+           warn:"只搭正規排班計程車，不要跟在大廳拉客的人走。車資以跳表為準，可用支付寶、微信或現金付。"},
+          {name:"叫車 App", tag:"需要事先設定", time:"等車 5–15 分",
+           how:"支付寶裡的「滴滴出行」小程式可以叫車，用綁定的信用卡付款。出發前在台灣先綁好卡、試著開一次。",
+           warn:"長輩操作不熟的話，計程車排班比較簡單。"},
+          {name:"地鐵 2 號線", tag:"便宜但較累", time:"約 1 小時",
+           how:"浦東國際機場站搭地鐵 2 號線往市區方向，到「世紀大道」站下車，飯店就在附近。",
+           warn:"2 號線機場段班次較少，部分列車要在中途換車；拖行李上下樓梯對長輩比較累，晚上到建議還是搭計程車。"},
+          {name:"磁浮列車＋地鐵", tag:"不建議", time:"約 40–50 分",
+           how:"磁浮列車 8 分鐘到龍陽路，再轉地鐵 2 號線到世紀大道。",
+           warn:"要轉乘、上下樓梯，對長輩比較累。"}
+        ]
+      },
+      hotel:{key:"sh", lat:31.2297, lon:121.5148, approx:"地圖中心依張楊路 655 號推估（第一八佰伴東側）", name:"如家精選飯店（上海第一八佰伴世紀大道地鐵站店）", tel:"+86-21-50399888", note:"上海浦東新區張楊路 655 號 5 樓。入住 12/17 14:30 後，退房 12/21 14:00 前；高級雙床房（2 張單人床），不含早餐。給司機看：如家精选酒店（上海第一八佰伴世纪大道地铁站店）浦东新区张杨路655号。"} },
+
+    { date:"2026-12-18", title:"外灘・南京東路（暫定）", route:"外灘 → 南京東路步行街",
+      places:[ {...SH, role:"全天", hour:11} ],
+      items:[
+        ["09:30","早餐（飯店不含早餐）","附近全家、八佰伴或早餐店；慢慢出門",""],
+        ["10:00","地鐵 2 號線 世紀大道 → 南京東路（約 5 分）","或搭計程車約 15 分（過江隧道會塞車）",""],
+        ["10:30","外灘散步（暫定）","黃浦江邊看萬國建築群和對岸陸家嘴；沿江步道平坦好走","暫定"],
+        ["12:00","午餐：南京東路一帶（暫定）","","暫定"],
+        ["13:00","南京東路步行街（暫定）","老字號商店、百貨；走累可以坐觀光小火車","暫定"],
+        ["15:00","回飯店休息","",""],
+        ["18:00","外灘夜景或黃浦江遊船（暫定）","天黑後兩岸點燈最漂亮；江邊風大，要穿暖","暫定"]
+      ],
+      hotel:{key:"sh", lat:31.2297, lon:121.5148, name:"如家精選飯店 八佰伴世紀大道店（續住）", tel:"+86-21-50399888"} },
+
+    { date:"2026-12-19", title:"豫園・城隍廟（暫定）", route:"豫園 → 城隍廟 → 新天地",
+      places:[ {...SH, role:"全天", hour:11} ],
+      items:[
+        ["09:00","早點出門到豫園（暫定）","12/19 是星期六，人會很多，建議一開門就去；從飯店搭計程車約 15–20 分最省力","暫定"],
+        ["09:30","豫園（暫定）","明代江南園林；園內有台階、門檻，慢慢走","暫定"],
+        ["11:30","午餐：小籠包（暫定）","城隍廟一帶有不少老字號小籠包，排隊人多的話可選附近其他店","暫定"],
+        ["13:00","回飯店休息",""],
+        ["16:30","新天地散步、晚餐（暫定）","石庫門老房子改建的餐廳街，路面平坦","暫定"]
+      ],
+      hotel:{key:"sh", lat:31.2297, lon:121.5148, name:"如家精選飯店 八佰伴世紀大道店（續住）", tel:"+86-21-50399888"} },
+
+    { date:"2026-12-20", title:"武康路・或水鄉朱家角（暫定）", route:"二選一",
+      places:[ {...SH, role:"全天", hour:11},
+        {role:"選項：朱家角", name:"朱家角古鎮", lat:31.1090, lon:121.0530, tz:"Asia/Shanghai", tw:true, hour:12, normal:[11,3], links:SH_LINKS} ],
+      items:[
+        ["選項 A","武康路・衡山路散步（暫定）","梧桐樹老洋房街區，咖啡廳多，可以走走停停","暫定"],
+        ["選項 B","朱家角水鄉古鎮半日遊（暫定）","從市區搭車約 1 小時；石板路、拱橋有台階，體力夠再去","暫定"],
+        ["傍晚","回飯店、整理行李","明天早上要去機場；飯店旁的八佰伴可以買伴手禮",""]
+      ],
+      hotel:{key:"sh", lat:31.2297, lon:121.5148, name:"如家精選飯店 八佰伴世紀大道店（續住）", tel:"+86-21-50399888"} },
+
+    { date:"2026-12-21", title:"上海浦東 → 桃園", route:"飯店 → 浦東機場 T2 → 桃園機場 T2",
+      flight:{no:"CA195 中國國航", from:"上海浦東 PVG T2", to:"桃園 TPE T2", dep:"12:00", arr:"14:00", note:"週一早上市區往機場會塞車，提早出發"},
+      places:[ {...SH, role:"早上出發", hour:8},
+        {role:"起飛 12:00", name:"上海浦東機場", lat:31.1443, lon:121.8083, tz:"Asia/Shanghai", tw:true, hour:11, normal:[11,4], links:SH_LINKS},
+        {role:"抵達 14:00", name:"桃園機場", lat:25.0777, lon:121.2328, tz:"Asia/Taipei", tw:true, hour:14, normal:[20,15], links:TW_LINKS} ],
+      items:[
+        ["08:00","退房，搭計程車往浦東機場","飯店在浦東，到機場約 40–60 分；週一早上尖峰，抓寬一點",""],
+        ["10:00 前","抵達浦東機場 T2、報到","起飛前 2 小時；出境也用台胞證",""],
+        ["12:00","CA195 上海浦東 → 桃園","",""],
+        ["14:00","抵達桃園機場 T2","",""]
+      ],
+      hotel:null }
+  ],
+  packing:[
+    {g:"證件", items:[
+      "台胞證（入出境大陸用，確認效期）",
+      "護照（從台灣出境、回台灣入境用）",
+      "機票行程單、飯店訂房資料",
+      "旅遊平安險保單（號碼與急難救助電話存手機）"]},
+    {g:"錢與 3C", items:[
+      "支付寶或微信支付（出發前綁好信用卡並試用）",
+      "人民幣現金（小額備用）、信用卡",
+      "手機＋開通台灣門號國際漫遊（才能用 LINE、Google）",
+      "充電線、充電頭（大陸插座多數可直接插台灣的兩腳扁插，但建議帶萬用轉接頭）",
+      "行動電源（≤100Wh，隨身）"]},
+    {g:"衣物（上海 12 月約 4–12°C，濕冷）", items:[
+      "保暖外套（防風）",
+      "毛衣或刷毛中層 2 件",
+      "發熱衣",
+      "圍巾、手套",
+      "好走的鞋（豫園、古鎮有石板路和台階）",
+      "換洗衣物（5 天份）"]},
+    {g:"長輩用品", items:[
+      "平常吃的藥（帶足天數＋幾天備用；處方藥帶藥單）",
+      "老花眼鏡",
+      "保溫杯",
+      "護唇膏、乳液（冬天乾燥）",
+      "暖暖包"]}
+  ],
+  contacts:[
+    ["長輩手機","（待填）"],
+    ["阿姨手機","（待填）"],
+    ["台灣緊急聯絡人","（姓名・電話）待填"],
+    ["旅遊平安險急難救助","（24 小時電話）待填"],
+    ["如家精選 八佰伴世紀大道店","+86-21-50399888"],
+    ["Trip.com 客服","台灣 02-7716-3888（24 小時）"],
+    ["大陸 報警","110"],
+    ["大陸 救護車","120"],
+    ["大陸 消防","119"]
+  ],
+  guides:[
+    {title:"出發前要準備（只剩幾天）", items:[
+      "台胞證：入出境大陸都要用，確認還在效期內",
+      "支付寶／微信支付：上海很多店只收行動支付，出發前在台灣先下載、綁定信用卡並試付一次",
+      "網路：LINE、Google、Facebook 在大陸不能直接用；開台灣門號的國際漫遊，通常就能正常使用",
+      "這個網站在大陸可能打不開或很慢，出發前先在手機上打開一次，或請家人截圖每天的行程"]},
+    {title:"長輩出遊小提醒", items:[
+      "每天排一兩個重點就好，下午回飯店休息",
+      "外出隨身帶飯店名片（有中文地址），迷路時直接給計程車司機看",
+      "週末景點（豫園）人多，早點去",
+      "江邊、外灘風大，比預報感覺更冷",
+      "常用藥放隨身包，不要放託運行李"]}
+  ]
+};
+/* ====== 資料段結束 ====== */
+/* 住宿周邊超商・超市：OpenStreetMap 資料，2026/12/13 整理 */
+const STORES = {"sh": [["百联", "超市", "s", 31.230636, 121.515057, ""], ["联华超市", "超市", "s", 31.23216, 121.513124, ""], ["全家", "全家", "c", 31.229815, 121.518768, ""], ["全家", "全家", "c", 31.229632, 121.510725, ""], ["喜士多", "超商", "c", 31.230366, 121.510414, ""], ["快客", "超商", "c", 31.22589, 121.515258, ""], ["罗森", "LAWSON", "c", 31.231105, 121.519725, ""], ["ole超市", "超市", "s", 31.233326, 121.510872, "10:00-22:00"], ["全家", "全家", "c", 31.227588, 121.520134, ""], ["Aldi", "超市", "s", 31.225965, 121.510369, ""], ["全家", "全家", "c", 31.234231, 121.510594, ""], ["全家", "全家", "c", 31.230494, 121.521864, ""], ["锦德市场", "市場", "s", 31.235865, 121.51458, ""], ["全家", "全家", "c", 31.224124, 121.51117, "24/7"]]};
+
+
+const WMO = {0:["晴","☀"],1:["晴時多雲","🌤"],2:["多雲","⛅"],3:["陰","☁"],45:["霧","🌫"],48:["霧凇","🌫"],51:["毛毛雨","🌦"],53:["毛毛雨","🌦"],55:["毛毛雨","🌦"],56:["凍雨","🌧"],57:["凍雨","🌧"],61:["小雨","🌧"],63:["雨","🌧"],65:["大雨","🌧"],66:["凍雨","🌧"],67:["凍雨","🌧"],71:["小雪","🌨"],73:["雪","🌨"],75:["大雪","❄"],77:["霰","🌨"],80:["陣雨","🌦"],81:["陣雨","🌧"],82:["強陣雨","⛈"],85:["陣雪","🌨"],86:["強陣雪","❄"],95:["雷雨","⛈"],96:["雷雨夾冰雹","⛈"],99:["雷雨夾冰雹","⛈"]};
+const $ = s => document.querySelector(s);
+const el = (tag, cls, text) => { const e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; };
+const store = { get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}} };
+
+function todayIn(tz){ return new Intl.DateTimeFormat("en-CA",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()); }
+const WD = ["日","一","二","三","四","五","六"];
+function fmtDate(d){ const x=new Date(d+"T00:00:00"); return `${x.getMonth()+1}/${x.getDate()}（${WD[x.getDay()]}）`; }
+
+/* ---------- 穿搭建議 ---------- */
+function outfit(lo, hi, pop, snow, wind){
+  let base;
+  if (lo >= 20) base = "短袖＋薄外套";
+  else if (lo >= 15) base = "長袖＋薄外套";
+  else if (lo >= 10) base = "長袖＋針織衫＋風衣";
+  else if (lo >= 5) base = "發熱衣＋毛衣＋厚外套";
+  else if (lo >= 0) base = "發熱衣＋刷毛中層＋羽絨外套，加圍巾手套";
+  else if (lo >= -5) base = "極暖發熱衣＋刷毛＋長版羽絨，毛帽手套必備，可貼暖暖包";
+  else base = "全副禦寒：極暖發熱衣兩層＋羽絨＋防風外層，毛帽、耳罩、手套、暖暖包";
+  const extra = [];
+  if (snow > 0.2 || lo <= 0) extra.push("防滑鞋");
+  if (pop >= 50 && !(snow > 0.2)) extra.push("摺疊傘或防水外套");
+  if (wind >= 30) extra.push("防風外層");
+  if (hi - lo >= 10) extra.push("日夜溫差大，用洋蔥式穿法");
+  return {base, extra};
+}
+
+/* ---------- 天氣取得 ---------- */
+const SNAPSHOT = /*SNAP*/null/*END*/;
+let WX = store.get("sh-wx-cache") || (SNAPSHOT ? SNAPSHOT.data : {});   // key -> {fetchedAt, daily:{date:{...}}, hourly:{iso:temp}}
+const keyOf = p => `${p.lat.toFixed(3)},${p.lon.toFixed(3)}`;
+
+function parse(j, tw){
+  const daily = {};
+  j.daily.time.forEach((d,i)=>{ daily[d] = {
+    code:j.daily.weather_code[i], hi:j.daily.temperature_2m_max[i], lo:j.daily.temperature_2m_min[i],
+    feel:j.daily.apparent_temperature_min[i], pop:j.daily.precipitation_probability_max[i],
+    rain:j.daily.precipitation_sum[i], snow:j.daily.snowfall_sum[i], wind:j.daily.wind_speed_10m_max[i] }; });
+  const hourly = {};
+  j.hourly.time.forEach((t,i)=>{ hourly[t]=j.hourly.temperature_2m[i]; });
+  return {fetchedAt:Date.now(), model:tw?"全球整合模型":"日本氣象廳 JMA 模型", daily, hourly};
+}
+
+// 台灣、日本各一次合併請求（Open-Meteo 支援多座標）
+async function fetchGroup(pts, tw){
+  if (!pts.length) return;
+  const qs = new URLSearchParams({
+    latitude:pts.map(p=>p.lat).join(","), longitude:pts.map(p=>p.lon).join(","),
+    timezone: tw ? "Asia/Taipei" : "Asia/Tokyo", forecast_days:"14",
+    daily:"weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_min,precipitation_probability_max,precipitation_sum,snowfall_sum,wind_speed_10m_max",
+    hourly:"temperature_2m"
+  });
+  if (!tw) qs.set("models","jma_seamless");
+  const r = await fetch("https://api.open-meteo.com/v1/forecast?"+qs, {cache:"no-store"});
+  const j = await r.json();
+  if (!r.ok || j.error) throw new Error(j.reason || r.status);
+  const arr = Array.isArray(j) ? j : [j];
+  arr.forEach((x,i)=>{ WX[keyOf(pts[i])] = parse(x, tw); });
+}
+
+async function loadWeather(force){
+  const pts = new Map();
+  TRIP.days.forEach(d=>d.places.forEach(p=>pts.set(keyOf(p),p)));
+  const state = $("#fetchState");
+  const fresh = [...pts.keys()].every(k=>WX[k] && Date.now()-WX[k].fetchedAt < 30*60*1000);
+  if (!force && fresh){ state.textContent = "預報為 30 分鐘內資料"; return; }
+  state.textContent = "更新中…";
+  const all=[...pts.values()];
+  const res = await Promise.allSettled([fetchGroup(all.filter(p=>p.tw),true), fetchGroup(all.filter(p=>!p.tw),false)]);
+  store.set("sh-wx-cache", WX);
+  const ok = res.some(r=>r.status==="fulfilled");
+  const t = new Date().toLocaleTimeString("zh-TW",{hour:"2-digit",minute:"2-digit"});
+  state.textContent = !ok ? (SNAPSHOT ? `無法即時連線，顯示 ${SNAPSHOT.at} 的預報快照` : "目前無法取得即時預報，先顯示 12 月平年值") : `已更新 ${t}`;
+  render();
+}
+
+/* ---------- 住宿周邊超商 ---------- */
+const WALK = m => Math.max(1, Math.round(m*1.3/80));   // 直線距離 ×1.3 估算繞路，每分鐘走 80m
+function meters(a,b,c,e){ const r=Math.PI/180, x=(e-b)*r*Math.cos((a+c)/2*r), y=(c-a)*r; return 6371000*Math.hypot(x,y); }
+const SVGNS = "http://www.w3.org/2000/svg";
+const sv = (tag,attrs)=>{ const e=document.createElementNS(SVGNS,tag); for (const k in attrs) e.setAttribute(k,attrs[k]); return e; };
+
+function storeSection(h){
+  const sec = el("section","block");
+  sec.append(el("div","label","住宿附近超商・超市（步行 15 分內）"));
+  const raw = (STORES[h.key]||[]).map(([name,label,t,lat,lon,hours])=>{
+    const m = meters(h.lat,h.lon,lat,lon);
+    return {name,label,t,lat,lon,hours,m,min:WALK(m),
+      dx:(lon-h.lon)*111320*Math.cos(h.lat*Math.PI/180), dy:(lat-h.lat)*110540};
+  }).sort((a,b)=>a.m-b.m);
+  const near = raw.filter(s=>s.min<=15);
+  const list = near.length ? near : raw.slice(0,1);
+  const box = el("div","stores");
+
+  // 小地圖：飯店在中心，虛線圈為步行 5／10／15 分鐘
+  const R = 150, maxM = Math.max(923, ...list.map(s=>s.m)), k = (R-14)/maxM;
+  const svg = sv("svg",{viewBox:`${-R-6} ${-R-6} ${2*R+12} ${2*R+12}`, class:"smap", role:"img", "aria-label":"飯店周邊超商位置圖"});
+  [5,10,15].forEach(mn=>{
+    const rr = mn*80/1.3*k; if (rr > R+2) return;
+    svg.append(sv("circle",{cx:0,cy:0,r:rr,class:"ring"}));
+    const t = sv("text",{x:0,y:-rr+11,class:"ringlabel","text-anchor":"middle"}); t.textContent = `${mn} 分`; svg.append(t);
+  });
+  const nt = sv("text",{x:0,y:R+2,class:"ringlabel","text-anchor":"middle"}); nt.textContent = "上方為北"; svg.append(nt);
+
+  const rows = [];
+  let dots = [];
+  const select = i=>{ rows.forEach((r,j)=>r.classList.toggle("on",i===j)); dots.forEach((c,j)=>c.classList.toggle("on",i===j)); };
+  dots = list.map((s,i)=>{
+    const g = sv("g",{class:"dot "+(s.t==="s"?"sup":"cvs"), transform:`translate(${(s.dx*k).toFixed(1)} ${(-s.dy*k).toFixed(1)})`, tabindex:"0"});
+    g.append(sv("circle",{r:9}));
+    const t = sv("text",{y:3.5,"text-anchor":"middle"}); t.textContent = String(i+1); g.append(t);
+    g.addEventListener("click",()=>{ select(i); rows[i].scrollIntoView({block:"nearest"}); });
+    return g;
+  });
+  dots.slice().reverse().forEach(g=>svg.append(g));
+  svg.append(sv("rect",{x:-7,y:-7,width:14,height:14,rx:3,class:"hotelpin"}));
+  const mapWrap = el("div","mapwrap"); mapWrap.append(svg);
+  const leg = el("div","legend"); leg.append(el("span","lg cvs","超商"), el("span","lg sup","超市"), el("span","lg htl","飯店"));
+  mapWrap.append(leg);
+
+  const ol = el("ol","slist");
+  list.forEach((s,i)=>{
+    const li = el("li");
+    const a = el("a");
+    a.href = `https://www.google.com/maps/dir/?api=1&origin=${h.lat},${h.lon}&destination=${s.lat},${s.lon}&travelmode=walking`;
+    a.target = "_blank"; a.rel = "noopener";
+    a.append(el("span","no num "+(s.t==="s"?"sup":"cvs"), String(i+1)));
+    const body = el("span","sbody");
+    body.append(el("b",null,s.name));
+    body.append(el("small",null,`${s.label}・步行約 ${s.min} 分`));
+    const hrs = s.hours==="24/7" ? "24 小時營業"
+      : s.hours ? `營業 ${s.hours}`
+      : (s.t==="c" ? "營業時間未登錄（日本超商多為 24 小時）" : "營業時間未登錄，請在 Google 地圖確認");
+    body.append(el("small", s.hours==="24/7" ? "h24" : "hrs", hrs));
+    a.append(body, el("span","go","路線 ›"));
+    a.addEventListener("focus",()=>select(i));
+    a.addEventListener("mouseenter",()=>select(i));
+    li.append(a); ol.append(li); rows.push(li);
+  });
+  box.append(mapWrap, ol);
+  sec.append(box);
+
+  const foot = el("p","snote");
+  if (!near.length) foot.append(document.createTextNode(`步行 15 分鐘內沒有找到超商，最近一間約 ${list[0] ? list[0].min : "?"} 分鐘。溫泉區晚上路暗，建議白天在休息站或超市先買好。`));
+  if (h.approx) foot.append(document.createTextNode(h.approx + "。"));
+  foot.append(document.createTextNode("步行時間依直線距離估算，點店名會開啟 Google 地圖步行路線。"));
+  const more = el("a",null,"在 Google 地圖找更多附近超商");
+  more.href = `https://www.google.com/maps/search/%E3%82%B3%E3%83%B3%E3%83%93%E3%83%8B/@${h.lat},${h.lon},16z`;
+  more.target = "_blank"; more.rel = "noopener";
+  foot.append(document.createTextNode(" "), more);
+  sec.append(foot);
+  return sec;
+}
+
+/* ---------- 自由活動：交通與推薦 ---------- */
+function freeSection(f){
+  const wrap = el("section","block");
+  wrap.append(el("div","label", f.title));
+
+  const tgrid = el("div","tgrid");
+  (f.transport||[]).forEach(t=>{
+    const c = el("div","tcard");
+    const hd = el("div","thead");
+    hd.append(el("b",null,t.name), el("span","ttag",t.tag));
+    c.append(hd, el("div","ttime num",t.time), el("p",null,t.how));
+    if (t.times){ const dl=el("dl","ttimes"); t.times.forEach(([k,v])=>{ const dd=el("dd","num"); v.split("\n").forEach((line,i)=>{ if(i) dd.append(el("br")); dd.append(document.createTextNode(line)); }); dl.append(el("dt",null,k), dd); }); c.append(dl); }
+    if (t.warn) c.append(el("p","twarn",t.warn));
+    (t.links||[]).forEach(([txt,href])=>{ const a=el("a",null,txt); a.href=href; a.target="_blank"; a.rel="noopener"; c.append(a); });
+    tgrid.append(c);
+  });
+  wrap.append(tgrid);
+
+  // 給司機看的日文
+  if (f.hotelForDriver){
+  const drv = el("div","driver");
+  drv.append(el("small",null,"給計程車司機看"), el("b",null,f.hotelForDriver));
+  const btn = el("button","refresh","複製日文"); btn.type="button";
+  btn.addEventListener("click",()=>{
+    const done=()=>{ btn.textContent="已複製"; setTimeout(()=>btn.textContent="複製日文",1500); };
+    try { navigator.clipboard.writeText(f.hotelForDriver).then(done,()=>{}); } catch(e){}
+  });
+  drv.append(btn);
+  wrap.append(drv);
+  }
+  if (f.plan){
+
+  wrap.append(el("div","label","建議時間安排（時間抓得比較寬）"));
+  const ol = el("ol","tl");
+  f.plan.forEach(([t,title,note])=>{
+    const li=el("li"); li.append(el("div","tm",t));
+    const ev=el("div","ev"); ev.append(el("b",null,title)); if (note) ev.append(el("p",null,note));
+    li.append(ev); ol.append(li);
+  });
+  wrap.append(ol);
+  }
+  if (f.spots){
+  wrap.append(el("div","label","推薦去處・吃什麼"));
+  const ul = el("ul","spots");
+  f.spots.forEach(sp=>{
+    const li=el("li"); const a=el("a");
+    a.href=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(sp.q)}`; a.target="_blank"; a.rel="noopener";
+    a.append(el("span","scat",sp.cat));
+    const b=el("span","sbody"); b.append(el("b",null,sp.name), el("small",null,sp.note));
+    a.append(b, el("span","go","地圖 ›"));
+    li.append(a); ul.append(li);
+  });
+  wrap.append(ul);
+  }
+  if (f.sources){
+    const src = el("p","snote"); src.append(document.createTextNode("資料來源（2026/11/30 查詢）："));
+    f.sources.forEach(([t,u],i)=>{ const a=el("a",null,t); a.href=u; a.target="_blank"; a.rel="noopener"; if (i) src.append(document.createTextNode("、")); src.append(a); });
+    wrap.append(src);
+  }
+  return wrap;
+}
+
+/* ---------- 機場超商・伴手禮 ---------- */
+function airportSection(list, label){
+  const sec = el("section","block");
+  sec.append(el("div","label",label||"機場超商・伴手禮"));
+  list.forEach(b=>{
+    const box = el("div","apbox");
+    box.append(el("h3",null,b.title));
+    if (b.warn) box.append(el("p","twarn",b.warn));
+    if (b.note) box.append(el("p","apnote",b.note));
+    const ul = el("ul","spots");
+    b.spots.forEach(sp=>{
+      const li=el("li"); const a=el("a");
+      a.href = sp.url || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(sp.q)}`; a.target="_blank"; a.rel="noopener";
+      a.append(el("span","scat",sp.cat));
+      const bd=el("span","sbody"); bd.append(el("b",null,sp.name), el("small",null,sp.note));
+      a.append(bd, el("span","go", sp.url ? "一休 ›" : "地圖 ›"));
+      li.append(a); ul.append(li);
+    });
+    box.append(ul);
+    sec.append(box);
+  });
+  sec.append(el("p","snote","營業時間以現場為準；資料 2026/11/30 查詢，來源：飯店官網、食べログ、Retty 等整理。"));
+  return sec;
+}
+
+/* ---------- 畫面 ---------- */
+let current = 0;
+
+function renderHeader(){
+  $("#tripTitle").textContent = TRIP.title;
+  $("#tripEyebrow").textContent = TRIP.eyebrow || "";
+  const m = $("#tripMeta"); m.replaceChildren();
+  const last = TRIP.days[TRIP.days.length-1].date;
+  [`${fmtDate(TRIP.start)} – ${fmtDate(last)}`, `${TRIP.days.length} 天`, TRIP.agency, TRIP.pax].filter(Boolean).forEach(s=>m.append(el("span",null,s)));
+  $("#sampleNote").textContent = TRIP.version ? `版本：${TRIP.version}。標示「待補」的地方之後再更新。` : ""; $("#sampleNote").hidden = !TRIP.version;
+  const today = todayIn("Asia/Taipei");
+  const diff = Math.round((new Date(TRIP.start)-new Date(today))/864e5);
+  const lastDiff = Math.round((new Date(last)-new Date(today))/864e5);
+  const c = $("#countdown"); c.replaceChildren();
+  if (diff > 0){ c.append(el("span",null,"距離出發還有"), el("b","num",String(diff)), el("span",null,"天")); }
+  else if (lastDiff >= 0){ c.append(el("span",null,"旅途中・第"), el("b","num",String(1-diff)), el("span",null,"天")); }
+  else { c.append(el("span",null,"旅程已結束，歡迎回家")); }
+}
+
+function renderStrip(){
+  const s = $("#strip"); s.replaceChildren();
+  const today = todayIn("Asia/Tokyo");
+  TRIP.days.forEach((d,i)=>{
+    const b = el("button"); b.type="button"; b.setAttribute("role","tab");
+    b.setAttribute("aria-selected", i===current ? "true":"false");
+    b.append(el("span",null,`Day ${i+1}`));
+    if (d.date===today){ const dot=el("span","today-dot"); dot.title="今天"; b.append(dot); }
+    b.append(el("small",null,fmtDate(d.date)));
+    b.addEventListener("click",()=>{ current=i; location.hash="d"+(i+1); render(); window.scrollTo({top:0}); });
+    s.append(b);
+  });
+}
+
+function weatherCard(p, date){
+  const card = el("div","wcard");
+  const c = WX[keyOf(p)];
+  const d = c && c.daily[date];
+  const top = el("div","wtop");
+  const pl = el("div","wplace"); pl.append(el("div","role",p.role), el("div","name",p.name));
+  const tt = el("div","wtemp");
+  let lo, hi, pop=0, snow=0, wind=0;
+  const chips = el("div","wrow");
+  if (d){
+    lo=d.lo; hi=d.hi; pop=d.pop??0; const hasPop=d.pop!=null; snow=d.snow??0; wind=d.wind??0;
+    const w = WMO[d.code] || ["—",""];
+    const t = el("div","t num"); t.append(document.createTextNode(`${Math.round(hi)}°`), el("span",null,` / ${Math.round(lo)}°`));
+    tt.append(t, el("div","c",`${w[1]} ${w[0]}`));
+    if (hasPop) chips.append(el("span","chip rain",`降雨機率 ${pop}%`));
+    if (d.rain>0) chips.append(el("span","chip rain",`雨量 ${d.rain.toFixed(1)} mm`));
+    if (snow>0) chips.append(el("span","chip snow",`降雪 ${snow.toFixed(1)} cm`));
+    if (d.feel!=null) chips.append(el("span","chip",`體感最低 ${Math.round(d.feel)}°`));
+    if (wind>=30) chips.append(el("span","chip warn",`強風 ${Math.round(wind)} km/h`));
+    const hk = `${date}T${String(p.hour??12).padStart(2,"0")}:00`;
+    if (p.hour!=null && c.hourly[hk]!=null) chips.append(el("span","chip",`${p.hour}:00 約 ${Math.round(c.hourly[hk])}°`));
+  } else {
+    [hi,lo] = p.normal;
+    const t = el("div","t num"); t.append(document.createTextNode(`${hi}°`), el("span",null,` / ${lo}°`));
+    tt.append(t, el("div","c","12 月平年值"));
+    chips.append(el("span","chip",c ? "預報尚未涵蓋這天" : "尚無即時預報"));
+  }
+  top.append(pl, tt);
+  card.append(top, chips);
+  const o = outfit(lo, hi, pop, snow, wind);
+  const wear = el("div","wear"); wear.append(el("b",null,"穿搭："), document.createTextNode(o.base + (o.extra.length?`；${o.extra.join("、")}`:"")));
+  card.append(wear);
+  const links = el("div","links");
+  const add = (txt,href)=>{ const a=el("a",null,txt); a.href=href; a.target="_blank"; a.rel="noopener"; links.append(a); };
+  if (p.area){
+    add("氣象廳 預報",`https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=${p.area}`);
+    add("警報・注意報",`https://www.jma.go.jp/bosai/warning/#area_type=offices&area_code=${p.area}`);
+    add("積雪",`https://www.jma.go.jp/bosai/snow/`);
+  }
+  if (p.tenki) add("tenki.jp",p.tenki);
+  (p.links||[]).forEach(([t,h])=>add(t,h));
+  card.append(links);
+  if (d) card.append(el("div","src",`資料：${c.model}・Open-Meteo・${new Date(c.fetchedAt).toLocaleString("zh-TW",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false})} 取得`));
+  return {card, lo, hi, pop, snow, wind};
+}
+
+function renderDay(){
+  const d = TRIP.days[current];
+  const m = $("#day"); m.replaceChildren();
+
+  const head = el("div","dayhead");
+  head.append(el("div","eyebrow",`DAY ${current+1} · ${fmtDate(d.date)}`), el("h2",null,d.title), el("div","route",d.route));
+  m.append(head);
+  if (d.flight){
+    const f=d.flight, fc=el("div","flight");
+    const row=el("div","frow");
+    const a=el("div"); a.append(el("small",null,f.from), el("b","num",f.dep));
+    const mid=el("div","fmid"); mid.append(el("span","num",f.no), el("i"));
+    const z=el("div"); z.style.textAlign="right"; z.append(el("small",null,f.to), el("b","num",f.arr));
+    row.append(a,mid,z); fc.append(row);
+    if (f.note) fc.append(el("p",null,f.note));
+    m.append(fc);
+  }
+
+  // 天氣
+  const wsec = el("section","block"); wsec.append(el("div","label","今日天氣與穿搭"));
+  const wx = el("div","wx"); const stats=[];
+  d.places.forEach(p=>{ const r=weatherCard(p,d.date); wx.append(r.card); stats.push(r); });
+  // 全日穿搭總結：以當天最冷地點為準
+  const coldest = stats.reduce((a,b)=>a.lo<b.lo?a:b);
+  const warmest = stats.reduce((a,b)=>a.hi>b.hi?a:b);
+  const sum = el("div","outfit");
+  sum.append(el("h3",null,"今天這樣穿"));
+  const ul = el("ul");
+  const o = outfit(coldest.lo, warmest.hi, Math.max(...stats.map(s=>s.pop)), Math.max(...stats.map(s=>s.snow)), Math.max(...stats.map(s=>s.wind)));
+  ul.append(el("li",null,`全天氣溫約 ${Math.round(coldest.lo)}° ～ ${Math.round(warmest.hi)}°，以最冷的地點準備：${o.base}`));
+  o.extra.forEach(x=>ul.append(el("li",null,x)));
+  if (d.places.some(p=>p.tw) && d.places.some(p=>!p.tw)) ul.append(el("li",null,"台日溫差大：出門穿輕便，羽絨外套隨身帶上飛機，落地前在機上換好"));
+  sum.append(ul);
+  wsec.append(sum, wx);
+  m.append(wsec);
+
+  // 行程
+  const tsec = el("section","block"); tsec.append(el("div","label","行程"));
+  const ol = el("ol","tl");
+  d.items.forEach(([t,title,note,tag])=>{
+    const li = el("li"); li.append(el("div","tm",t));
+    const ev = el("div","ev"); const b=el("b",null,title); ev.append(b);
+    if (tag) ev.append(el("span", tag==="注意"?"tag warn":((tag==="待補"||tag==="暫定")?"tag todo":"tag"), tag));
+    if (tag==="注意") li.classList.add("caution");
+    if (note) ev.append(el("p",null,note));
+    li.append(ev); ol.append(li);
+  });
+  tsec.append(ol); m.append(tsec);
+  if (d.transit) m.append(freeSection(d.transit));
+  if (d.airports) m.append(airportSection(d.airports));
+  if (d.eats) m.append(airportSection(d.eats.list, d.eats.label));
+
+  // 餐食
+  if (d.meals){
+  const msec = el("section","block"); msec.append(el("div","label","餐食"));
+  const meals = el("div","meals");
+  ["早餐","午餐","晚餐"].forEach((n,i)=>{ const x=el("div"); x.append(el("small",null,n), el("span",null,d.meals[i]||"—")); meals.append(x); });
+  msec.append(meals); m.append(msec);
+  }
+
+  // 住宿
+  if (d.hotel){
+    const hsec = el("section","block"); hsec.append(el("div","label","住宿"));
+    const h = el("div","hotel"); h.append(el("b",null,d.hotel.name));
+    if (d.hotel.tel) h.append(el("div","num",`電話 ${d.hotel.tel}` + (d.hotel.intl?`（從台灣撥 ${d.hotel.intl}）`:"")));
+    if (d.hotel.note) h.append(el("div","alts",d.hotel.note));
+    if (d.hotel.alts && d.hotel.alts.length){ const al=el("div","alts"); al.append(el("small",null,"或以下同級："+d.hotel.alts.join("、"))); h.append(al); }
+    const a = el("a",null,"在 Google 地圖開啟"); a.href=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.hotel.name)}`; a.target="_blank"; a.rel="noopener";
+    const line = el("div"); line.append(a); h.append(line);
+    hsec.append(h); m.append(hsec);
+    if (d.hotel.lat) m.append(storeSection(d.hotel));
+  }
+  if (d.free){
+    m.append(freeSection(d.free));
+  }
+}
+
+function renderBooking(){
+  const b = TRIP.booking, box = $("#booking"); if (!b || !box) return;
+  box.replaceChildren();
+  const dt = el("details"); dt.open = true;
+  dt.append(el("summary",null,b.title));
+  const body = el("div","bk");
+  body.append(el("p","twarn",b.lead));
+  if (b.status) body.append(el("p","bkstatus",b.status));
+  const sale = el("div","bksale");
+  b.sale.forEach(([d,when,note])=>{ const r=el("div","bkrow"); r.append(el("b",null,d), el("span","ttag",when), el("small",null,note)); sale.append(r); });
+  body.append(sale);
+  const links = el("div","bklinks");
+  b.links.forEach(([t,u])=>{ const a=el("a","bkbtn",t); a.href=u; a.target="_blank"; a.rel="noopener"; links.append(a); });
+  body.append(links);
+  if (b.steps){
+    body.append(el("div","label","訂票步驟"));
+    const st = el("ol","bksteps");
+    b.steps.forEach(([t,d])=>{ const li=el("li"); li.append(el("b",null,t), el("p",null,d)); st.append(li); });
+    body.append(st);
+  }
+  if (b.fallback){ const f=el("p","apnote"); f.append(el("b",null,"備案："), document.createTextNode(b.fallback)); body.append(f); }
+  body.append(el("div","label","常見問題與注意事項"));
+  const ol = el("ol","bktips");
+  b.tips.forEach(([t,d])=>{ const li=el("li"); li.append(el("b",null,t), el("p",null,d)); ol.append(li); });
+  body.append(ol);
+  const src = el("p","snote"); src.append(document.createTextNode("資料來源（2026/11/30 查詢；規定以 JR 東日本官網為準）："));
+  b.sources.forEach(([t,u],i)=>{ const a=el("a",null,t); a.href=u; a.target="_blank"; a.rel="noopener"; if (i) src.append(document.createTextNode("、")); src.append(a); });
+  body.append(src);
+  dt.append(body); box.append(dt);
+}
+
+function renderSki(){
+  const k = TRIP.ski, box = $("#ski"); if (!k || !box) return;
+  box.replaceChildren();
+  const dt = el("details"); dt.open = true; dt.append(el("summary",null,k.title));
+  const body = el("div","bk");
+  const r = el("div","bkrow"); r.append(el("b",null,k.rental.name), el("small",null,k.rental.note)); body.append(r);
+  const wrap = el("div","gearwrap");
+  const tb = el("table","gear");
+  const hd = el("tr"); ["姓名","板型","雪鞋 (cm)","租借"].forEach(h=>hd.append(el("th",null,h))); tb.append(hd);
+  k.gear.forEach(row=>{ const tr=el("tr"); row.forEach((c,i)=>tr.append(el("td", i===2?"num":null, c))); tb.append(tr); });
+  wrap.append(tb); body.append(wrap);
+  body.append(el("p","apnote",k.gearNote));
+  body.append(el("p","apnote",k.lesson));
+  body.append(el("div","label","請再確認"));
+  const ul = el("ul","glist"); k.checks.forEach(t=>ul.append(el("li",null,t))); body.append(ul);
+  dt.append(body); box.append(dt);
+}
+
+function renderInsurance(){
+  const k = TRIP.insurance, box = $("#insurance"); if (!k || !box) return;
+  box.replaceChildren();
+  const dt = el("details"); dt.append(el("summary",null,k.title));
+  const body = el("div","bk");
+  body.append(el("p","twarn",k.lead));
+  body.append(el("div","label","建議的保障組合"));
+  k.layers.forEach(([n,c,note])=>{ const r=el("div","bkrow"); r.append(el("b",null,n), el("small",null,"保障："+c), el("small",null,note)); body.append(r); });
+  body.append(el("div","label","各家特色（網路比較整理）"));
+  const pk = el("ol","bktips"); k.picks.forEach(([t,d])=>{ const li=el("li"); li.append(el("b",null,t), el("p",null,d)); pk.append(li); }); body.append(pk);
+  body.append(el("p","apnote",k.picksNote));
+  body.append(el("div","label","投保前要問清楚"));
+  const ul = el("ul","glist"); k.ask.forEach(t=>ul.append(el("li",null,t))); body.append(ul);
+  body.append(el("div","label","出事時怎麼準備理賠"));
+  const ul2 = el("ul","glist"); k.claim.forEach(t=>ul2.append(el("li",null,t))); body.append(ul2);
+  const src = el("p","snote"); src.append(document.createTextNode("資料來源（2026/12/2 查詢；理賠以各保險公司條款為準）："));
+  k.sources.forEach(([t,u],i)=>{ const a=el("a",null,t); a.href=u; a.target="_blank"; a.rel="noopener"; if (i) src.append(document.createTextNode("、")); src.append(a); });
+  body.append(src);
+  dt.append(body); box.append(dt);
+}
+
+function renderTools(){
+  renderBooking();
+  renderInsurance();
+  renderSki();
+  const done = store.get("sh-packing") || {};
+  const box = $("#packing"); box.replaceChildren();
+  let n = 0, total = 0, got = 0;
+  const prog = el("p","pkprog");
+  const upd = ()=>{ prog.textContent = `已準備 ${got} / ${total} 項`; };
+  TRIP.packing.forEach(grp=>{
+    const group = typeof grp === "string" ? {g:"", items:[grp]} : grp;
+    if (group.g) box.append(el("div","pkgroup",group.g));
+    group.items.forEach(item=>{
+      total++; if (done[item]) got++;
+      const lab = el("label"); const cb = el("input"); cb.type="checkbox"; cb.id="pk"+(n++); cb.checked=!!done[item];
+      cb.addEventListener("change",()=>{ done[item]=cb.checked; got += cb.checked?1:-1; upd(); store.set("sh-packing",done); });
+      lab.append(cb, document.createTextNode(item)); box.append(lab);
+    });
+  });
+  upd(); box.prepend(prog);
+  const g = $("#guides"); g.replaceChildren();
+  (TRIP.guides||[]).forEach(x=>{ const dt=el("details"); dt.append(el("summary",null,x.title)); const ul=el("ul","glist"); x.items.forEach(t=>ul.append(el("li",null,t))); dt.append(ul); g.append(dt); });
+  const dl = $("#contacts"); dl.replaceChildren();
+  TRIP.contacts.forEach(([k,v])=>dl.append(el("dt",null,k), el("dd","num",v)));
+}
+
+function render(){ renderStrip(); renderDay(); }
+
+function pickInitial(){
+  const h = location.hash.match(/^#d(\d+)$/);
+  if (h && TRIP.days[h[1]-1]) return h[1]-1;
+  const i = TRIP.days.findIndex(d=>d.date===todayIn("Asia/Tokyo"));
+  return i>=0 ? i : 0;
+}
+window.addEventListener("hashchange",()=>{ current=pickInitial(); render(); });
+
+current = pickInitial();
+renderHeader(); renderTools(); render();
+$("#refresh").addEventListener("click",()=>loadWeather(true));
+loadWeather(false);
+</script>
+
+</body>
+</html>
