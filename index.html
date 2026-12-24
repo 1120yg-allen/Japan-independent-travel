@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#23406b">
 <meta property="og:title" content="湯澤與東京 自由行">
 <meta property="og:description" content="12/27–1/3 航班、新幹線訂票、交通、滑雪、跨年、天氣穿搭與住宿附近超商">
@@ -40,13 +41,13 @@ h1,h2,h3{text-wrap:balance;margin:0}
 .num{font-family:var(--font-num);font-variant-numeric:tabular-nums}
 
 /* header */
-header.top{padding-block:20px 12px}
+header.top{padding-block:14px 6px}
 .eyebrow{font-size:12px;letter-spacing:.08em;color:var(--muted)}
 h1{font-size:26px;font-weight:700;color:var(--indigo);margin-top:2px}
 .meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font-size:13px;margin-top:6px}
-.count{margin-top:12px;display:flex;align-items:baseline;gap:8px;background:var(--ice);border-radius:12px;padding:10px 14px}
-.count b{font-size:28px;color:var(--indigo)}
-.sample{margin-top:10px;font-size:12.5px;color:var(--warm);background:var(--warm-bg);border-radius:8px;padding:6px 10px}
+.count{margin-top:8px;display:flex;align-items:baseline;gap:6px;background:var(--ice);border-radius:10px;padding:3px 12px;font-size:14px}
+.count b{font-size:20px;color:var(--indigo)}
+.sample{margin-top:6px;font-size:12px;color:var(--muted)}
 
 /* day strip */
 nav.days{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -58,7 +59,8 @@ nav.days{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:v
 .strip button[aria-selected="true"] small{color:var(--bg);opacity:.8}
 .strip .today-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--warm);margin-left:4px;vertical-align:middle}
 
-main{padding-block:16px 40px;display:grid;gap:22px}
+main{padding-block:14px 40px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.leadin{min-width:0}
 .dayhead h2{font-size:21px}
 .dayhead .route{color:var(--muted);font-size:13.5px;margin-top:2px}
 
@@ -193,6 +195,17 @@ table.gear th{font-size:12px;color:var(--muted);font-weight:500}
 .meals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
 .meals div small{display:block;color:var(--muted);font-size:11.5px}
 
+.offnote{margin-top:0;font-size:12px;color:var(--muted)}
+.offnote.ok{color:var(--ok)}
+.offnote a{color:var(--accent);font-weight:700}
+.quick{display:flex;gap:8px;align-items:baseline;width:100%;text-align:left;font:inherit;font-size:13.5px;color:var(--ink);background:var(--warm-bg);border:0;border-radius:12px;padding:9px 12px;margin:0;cursor:pointer}
+.quick b{font-size:15px;white-space:nowrap}
+.quick span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.quick i{margin-left:auto;font-style:normal;color:var(--accent);font-size:12.5px;white-space:nowrap}
+.jumps{display:flex;gap:6px;overflow-x:auto;padding:8px 0 0;scrollbar-width:none}
+.jumps::-webkit-scrollbar{display:none}
+.jumps button{font:inherit;font-size:13px;white-space:nowrap;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--indigo);cursor:pointer}
+
 /* toolbox */
 details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
 details+details,#guides details,#guides+details{margin-top:10px}
@@ -217,6 +230,7 @@ footer{color:var(--muted);font-size:12px;padding-block:0 30px}
     <div class="meta" id="tripMeta"></div>
     <div class="count" id="countdown"></div>
     <div class="sample" id="sampleNote"></div>
+    <div class="offnote" id="offNote" role="status" hidden></div>
   </header>
 </div>
 
@@ -227,12 +241,12 @@ footer{color:var(--muted);font-size:12px;padding-block:0 30px}
 <div class="wrap">
   <main id="day"></main>
 
-  <section class="block" style="padding-bottom:24px">
+  <section class="block" id="tools" style="padding-bottom:24px">
     <div class="label">旅途工具</div>
     <div id="booking"></div>
     <div id="ski"></div>
     <div id="insurance"></div>
-    <details open>
+    <details id="packBox">
       <summary>出國行李清單（勾選會記在這支手機）</summary>
       <div class="check" id="packing"></div>
     </details>
@@ -255,10 +269,11 @@ footer{color:var(--muted);font-size:12px;padding-block:0 30px}
 const TW_LINKS = [["中央氣象署 台北市","https://www.cwa.gov.tw/V8/C/W/County/County.html?CID=63"]];
 const YZ = {role:"住宿周邊", name:"湯澤・Angel Resort", lat:36.9310, lon:138.8401, normal:[5,-2], area:"150000"};
 const HM = {role:"住宿周邊", name:"東京・浜松町", lat:35.6579, lon:139.7557, normal:[12,4], area:"130000"};
+const KG = {role:"山上・上課滑雪的地方", name:"かぐら 主雪道（約 1,400m）", lat:36.8704, lon:138.7286, hour:10, normal:[-1,-8], est:true, area:"150000"};
 const TRIP = {
   title: "湯澤與東京 自由行",
   eyebrow: "YUZAWA · TOKYO · 跨年",
-  version: "12/24 整合版",
+  version: "12/25 更新",
   agency: "自由行",
   start: "2026-12-27",
   pax: "滑雪 5 人・12/30 起在東京與宣懿會合",
@@ -276,9 +291,9 @@ const TRIP = {
         ["12:50","抵達羽田機場","入境、領行李約 1 小時",""],
         ["約 13:50","東京單軌電車 羽田機場第 3 航廈 → 浜松町","約 13–20 分，4–5 分鐘一班，選「空港快速」最快",""],
         ["14:38","JR 京濱東北線快速 浜松町 → 上野（14:50 到）","往「東京・上野方面（北行）」月台，每 5 分一班快速、坐 12 分。早到就搭更早的班次；入境排隊太久的話，最晚搭 14:58（15:10 到上野）還趕得上 15:46",""],
-        ["15:00–15:25","上野站 新幹線剪票口會合","和李楊正、姐姐會合，順便在售票機取兩張新幹線票。從 JR 在來線月台走到新幹線月台要抓 10 分",""],
+        ["15:00–15:25","上野站 新幹線剪票口會合","和楊正、姐姐會合，順便在售票機取兩張新幹線票。從 JR 在來線月台走到新幹線月台要抓 10 分",""],
         ["15:46","上越新幹線 とき 327 號 上野 → 越後湯澤（16:56 到）【已訂】","5 人。到站時間離 17:00 雪具店接送很近，建議先 LINE 告訴 SNOW RENTAL「16:56 到站」",""],
-        ["約 17:00","越後湯澤站 雪具店接送","SNOW RENTAL 來車站接 5 人（含行李），接送聯絡人是楊庚羲",""],
+        ["約 17:00","越後湯澤站 雪具店接送","SNOW RENTAL 來車站接 5 人（含行李），接送聯絡人是庚羲",""],
         ["約 18:00","領取雪具、試穿","SNOW RENTAL 就在飯店旁邊，領完直接走去飯店；租 2 天（12/28–12/29）",""],
         ["晚上","辦理入住","17:00–23:00 在 1 樓櫃台或館內全家櫃台；入口 17:00 後自動上鎖",""],
         ["晚餐","建議：車站買爆彈飯糰，或飯店 1 樓全家","17:00 前提早到站的話，可以先在站內ぽんしゅ館買；全家營業到 23:00",""]
@@ -344,12 +359,12 @@ const TRIP = {
              tel:"080-5651-9014（訂房平台登錄的住宿電話）／官網 0570-012334（語音後按 2 或 3）", note:"入住 12/27 15:00–23:00，退房 12/30 10:00 前（訂房確認單）。訂房平台要求先告知預計抵達時間：請用 Booking.com 訊息通知「12/27 約 18:00 抵達」。出發前先在官網 MyPage 完成登記，準備好 QR Code；入口 17:00–8:00 自動上鎖，密碼當天 16:30 左右用訊息寄來。超過 23:00 才到要先聯絡飯店。館內全家 7:00–23:00；溫泉大浴場週一至週六 16:00–24:00、週日與假日 9:00–24:00（有刺青不能進）；房間有廚房；入住前、退房後可寄放行李。電話 0570-012334，官網有的頁面寫按 2、有的寫按 3，兩個都試。"} },
 
     { date:"2026-12-28", title:"滑雪 Day 1（かぐら）", route:"Angel Resort 旁雪具店 → 接駁車 → かぐら三俣纜車站",
-      places:[ {...YZ, role:"滑雪場山腳・飯店", hour:10} ],
+      places:[ {...KG}, {...YZ, role:"飯店・山下", hour:19} ],
       items:[
         ["","⛷️ 以かぐら為主，岩原等開放再決定（12/24 更新）","かぐら 12/23 已恢復營業，但只開「かぐらメインゲレンデ」1 條雪道（長 1,500m、寬 30m、積雪 30cm，官方標中級）。岩原 12/24 官網仍延後開業、日期未定；如果開了，前一天跟教練一起決定要不要改回岩原。兩邊都不能滑，就走下方的不滑雪備案","注意"],
         ["08:00","雪具店接駁：Angel Resort → かぐら（三俣）","從 Angel Resort 旁邊雪具店停車場出發，5 人都免費接駁（已預約，12/21 晚確認更改）。車程不到 15 分。教練說平日かぐら人也多，早點去排纜車","注意"],
-        ["09:00","教練課集合：かぐら三俣纜車站（みつまたロープウェー）","李晏嘉、李昀芮、楊庚羲 3 人單板課。課程原訂 09:30–12:30、13:30–15:30；要換 3 段（纜車 → 連絡吊椅 → かぐら纜車）才到かぐら區，實際上課時間以教練安排為準",""],
-        ["","不上課 2 人","李楊正、俞景致自由滑",""],
+        ["09:00","教練課集合：かぐら三俣纜車站（みつまたロープウェー）","晏嘉、昀芮、庚羲 3 人單板課。課程原訂 09:30–12:30、13:30–15:30；要換 3 段（纜車 → 連絡吊椅 → かぐら纜車）才到かぐら區，實際上課時間以教練安排為準",""],
+        ["","不上課 2 人","楊正、景致自由滑",""],
         ["09:30–12:30","上午課程","",""],
         ["12:30–13:30","午餐（自理）","在かぐら區吃：レストランかぐら（かぐら纜車山頂站 1 樓，9:00–15:30）或和田小屋（9:00–14:30，14:00 最後點餐）。スノーマン在みつまた區，要下山才到，中午不順路",""],
         ["13:30–15:30","下午課程","⚠️ 目前かぐら第 1 高速吊椅只開到 15:00，最後半小時怎麼上要問教練。全天共 5 小時。原報價 4 人 NT$16,800，3 人的費用待教練回覆",""],
@@ -428,7 +443,7 @@ const TRIP = {
       hotel:{key:"yz", lat:36.93098, lon:138.84012, name:"Angel Resort Yuzawa（續住）", tel:"080-5651-9014／0570-012334（按 2 或 3）"} },
 
     { date:"2026-12-29", title:"滑雪 Day 2（かぐら）", route:"Angel Resort 旁雪具店 → 接駁車 → かぐら三俣纜車站",
-      places:[ {...YZ, role:"滑雪場山腳・飯店", hour:10} ],
+      places:[ {...KG}, {...YZ, role:"飯店・山下", hour:19} ],
       items:[
         ["","⚠️ 雪況不佳時","改走下方「備案」：上午清津峽溪谷隧道，下午搭 JR 去六日町逛街、吃迴轉壽司","注意"],
         ["08:00","雪具店接駁：Angel Resort → かぐら（三俣）","跟 12/28 一樣，從雪具店停車場出發；早點去排纜車",""],
@@ -701,7 +716,7 @@ const TRIP = {
       hotel:null }
   ],
   booking:{
-    title:"新幹線訂票協助",
+    title:"新幹線訂票（兩段都已訂好，取票注意事項）",
     lead:"上越新幹線指定席是乘車日前一個月的早上 10:00（日本時間）開賣。12/27 的票 11/27 已開賣，12/30 的票 11/30 已開賣，兩段都已訂好；以下留著取票和改票時參考。",
     status:"已訂：12/27 とき 327 號 上野 15:46 → 越後湯澤 16:56；12/30 とき 58 號 越後湯澤 12:48 → 東京 14:00",
     steps:[
@@ -795,15 +810,15 @@ const TRIP = {
   },
   ski:{
     title:"滑雪團資料（5 人）",
-    rental:{name:"SNOW RENTAL（在飯店旁邊）", note:"5 人分 3 筆訂單，租 2 天（12/28–12/29）。12/27 約 17:00 在越後湯澤站由店家接送，約 18:00 在門市領雪具、試穿，領完走去飯店。店家已確認「2026/12/27 17:00，5 位大人含行李」，接送聯絡人是楊庚羲。"},
+    rental:{name:"SNOW RENTAL（在飯店旁邊）", note:"5 人分 3 筆訂單，租 2 天（12/28–12/29）。12/27 約 17:00 在越後湯澤站由店家接送，約 18:00 在門市領雪具、試穿，領完走去飯店。店家已確認「2026/12/27 17:00，5 位大人含行李」，接送聯絡人是庚羲。"},
     gear:[
-      ["李楊正","單板","26.5","租安全帽"],
-      ["李昀芮","單板","23.5","全套租借"],
-      ["李晏嘉","單板","28.5","租安全帽"],
-      ["楊庚羲","單板","29","租安全帽"],
-      ["俞景致","單板","27.5","租安全帽"]
+      ["楊正","單板","26.5","租安全帽"],
+      ["昀芮","單板","23.5","全套租借"],
+      ["晏嘉","單板","28.5","租安全帽"],
+      ["庚羲","單板","29","租安全帽"],
+      ["景致","單板","27.5","租安全帽"]
     ],
-    gearNote:"5 人都滑單板。雪衣、雪褲、手套、雪鏡、防摔褲、護膝除了李昀芮以外都自備。",
+    gearNote:"5 人都滑單板。雪衣、雪褲、手套、雪鏡、防摔褲、護膝除了昀芮以外都自備。",
     checks:[
       "【已確認】雪具店接駁：12/27 17:00 車站接；12/28、12/29 08:00 去かぐら、16:30 回；12/30 11:00 送到越後湯澤站東口。5 人免費",
       "【已確認】沒有雪的話，滑雪課可以全部取消、雪具可以退",
@@ -812,10 +827,10 @@ const TRIP = {
       "【要問教練】かぐら對外部教練（非公認スクール）另有受理規定，她登記好了嗎？",
       "【要問教練】3 人課的費用；岩原如果開了，最晚幾點決定地點",
       "【要問雪具店】岩原如果開了改回去，接駁最晚什麼時候取消",
-      "【要核對】誰租板＋靴：群組說 3 人，但上表只有李昀芮寫全套租借",
+      "【要核對】誰租板＋靴：群組說 3 人，但上表只有昀芮寫全套租借",
       "【要核對】12/30 有人想晚走的話，とき 58 號的指定席要先改，接駁也要自己另外約"
     ],
-    lesson:"12/28 單板全天課 3 人（李晏嘉、李昀芮、楊庚羲），09:00 在かぐら三俣纜車站集合，原訂 9:30–12:30、13:30–15:30。岩原如果開了，教練建議改回岩原（新手友善、雪票便宜），前一天確認地點。午餐自費。原報價 4 人 NT$16,800，3 人的費用待教練回覆。"
+    lesson:"12/28 單板全天課 3 人（晏嘉、昀芮、庚羲），09:00 在かぐら三俣纜車站集合，原訂 9:30–12:30、13:30–15:30。岩原如果開了，教練建議改回岩原（新手友善、雪票便宜），前一天確認地點。午餐自費。原報價 4 人 NT$16,800，3 人的費用待教練回覆。"
   },
   packing:[
     {g:"證件與預約", items:[
@@ -1167,7 +1182,7 @@ function renderHeader(){
   const m = $("#tripMeta"); m.replaceChildren();
   const last = TRIP.days[TRIP.days.length-1].date;
   [`${fmtDate(TRIP.start)} – ${fmtDate(last)}`, `${TRIP.days.length} 天`, TRIP.agency, TRIP.pax].filter(Boolean).forEach(s=>m.append(el("span",null,s)));
-  $("#sampleNote").textContent = TRIP.version ? `版本：${TRIP.version}。標示「待補」的地方之後再更新。` : ""; $("#sampleNote").hidden = !TRIP.version;
+  $("#sampleNote").textContent = TRIP.version ? `版本：${TRIP.version}・標示「待補」的之後再補` : ""; $("#sampleNote").hidden = !TRIP.version;
   const today = todayIn("Asia/Taipei");
   const diff = Math.round((new Date(TRIP.start)-new Date(today))/864e5);
   const lastDiff = Math.round((new Date(last)-new Date(today))/864e5);
@@ -1215,7 +1230,7 @@ function weatherCard(p, date){
   } else {
     [hi,lo] = p.normal;
     const t = el("div","t num"); t.append(document.createTextNode(`${hi}°`), el("span",null,` / ${lo}°`));
-    tt.append(t, el("div","c",`${+date.slice(5,7)} 月平年值`));
+    tt.append(t, el("div","c",p.est ? "依海拔推估" : `${+date.slice(5,7)} 月平年值`));
     chips.append(el("span","chip",c ? "預報尚未涵蓋這天" : "尚無即時預報"));
   }
   top.append(pl, tt);
@@ -1271,7 +1286,14 @@ function renderDay(){
   if (d.places.some(p=>p.tw) && d.places.some(p=>!p.tw)) ul.append(el("li",null,"台日溫差大：出門穿輕便，羽絨外套隨身帶上飛機，落地前在機上換好"));
   sum.append(ul);
   wsec.append(sum, wx);
-  m.append(wsec);
+
+  // 開頭：一行天氣摘要＋跳到各段
+  const quick = el("button","quick"); quick.type="button";
+  const known = d.places.some(p=>{ const c=WX[keyOf(p)]; return c && c.daily[d.date]; });
+  quick.append(el("b","num",`${Math.round(coldest.lo)}° ～ ${Math.round(warmest.hi)}°`), el("span",null,`${known?"":"平年參考・"}${o.base}`), el("i",null,"詳細 ›"));
+  quick.addEventListener("click",()=>jump(wsec));
+  const nav = el("div","jumps"); nav.setAttribute("aria-label","跳到這一天的段落");
+  const lead = el("div","leadin"); lead.append(quick, nav); m.append(lead);
 
   // 行程
   const tsec = el("section","block"); tsec.append(el("div","label","行程"));
@@ -1284,7 +1306,7 @@ function renderDay(){
     if (note) ev.append(el("p",null,note));
     li.append(ev); ol.append(li);
   });
-  tsec.append(ol); m.append(tsec);
+  tsec.append(ol); m.append(tsec, wsec);
   if (d.transit) m.append(freeSection(d.transit));
   if (d.airports) m.append(airportSection(d.airports));
   if (d.eats) m.append(airportSection(d.eats.list, d.eats.label));
@@ -1312,12 +1334,20 @@ function renderDay(){
   if (d.free){
     m.append(freeSection(d.free));
   }
+  m.querySelectorAll("section.block > .label:first-child").forEach(l=>{
+    const t = l.textContent;
+    const name = /^行程/.test(t) ? "行程" : /天氣/.test(t) ? "天氣穿搭" : /^交通/.test(t) ? "交通" : /^備案/.test(t) ? "雪況・備案" : /餐廳|吃什麼|美食|晚餐/.test(t) ? "餐廳" : t==="住宿" ? "住宿" : /超商/.test(t) ? "超商" : "";
+    if (!name || [...nav.children].some(b=>b.textContent===name)) return;
+    const b = el("button",null,name); b.type="button"; b.addEventListener("click",()=>jump(l.parentElement)); nav.append(b);
+  });
+  const tb = el("button",null,"工具・行李"); tb.type="button"; tb.addEventListener("click",()=>jump($("#tools"))); nav.append(tb);
 }
+const jump = node => window.scrollTo({top: node.getBoundingClientRect().top + scrollY - $("nav.days").offsetHeight - 8, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"});
 
 function renderBooking(){
   const b = TRIP.booking, box = $("#booking"); if (!b || !box) return;
   box.replaceChildren();
-  const dt = el("details"); dt.open = true;
+  const dt = el("details");
   dt.append(el("summary",null,b.title));
   const body = el("div","bk");
   body.append(el("p","twarn",b.lead));
@@ -1348,7 +1378,7 @@ function renderBooking(){
 function renderSki(){
   const k = TRIP.ski, box = $("#ski"); if (!k || !box) return;
   box.replaceChildren();
-  const dt = el("details"); dt.open = true; dt.append(el("summary",null,k.title));
+  const dt = el("details"); dt.open = todayIn("Asia/Tokyo") <= "2026-12-29"; dt.append(el("summary",null,k.title));
   const body = el("div","bk");
   const r = el("div","bkrow"); r.append(el("b",null,k.rental.name), el("small",null,k.rental.note)); body.append(r);
   const wrap = el("div","gearwrap");
@@ -1403,7 +1433,7 @@ function renderTools(){
       lab.append(cb, document.createTextNode(item)); box.append(lab);
     });
   });
-  upd(); box.prepend(prog);
+  upd(); box.prepend(prog); $("#packBox").open = todayIn("Asia/Taipei") < TRIP.start;
   const g = $("#guides"); g.replaceChildren();
   (TRIP.guides||[]).forEach(x=>{ const dt=el("details"); dt.append(el("summary",null,x.title)); const ul=el("ul","glist"); x.items.forEach(t=>ul.append(el("li",null,t))); dt.append(ul); g.append(dt); });
   const dl = $("#contacts"); dl.replaceChildren();
@@ -1424,6 +1454,25 @@ current = pickInitial();
 renderHeader(); renderTools(); render();
 $("#refresh").addEventListener("click",()=>loadWeather(true));
 loadWeather(false);
+
+/* ---------- 離線版：只在正式網址啟用 ---------- */
+(function(){
+  const host = location.hostname;
+  if (!host.endsWith("github.io") && host !== "localhost") return;
+  const n = $("#offNote");
+  const show = (cls, ...parts)=>{ n.className = "offnote "+cls; n.replaceChildren(...parts); n.hidden = false; };
+  const status = ()=> navigator.onLine
+    ? show("ok","✓ 已存在這支手機，沒有網路也能開這一頁")
+    : show("","目前沒有網路，顯示手機裡存的版本（天氣是上次更新的）");
+  if (!("serviceWorker" in navigator)){
+    const a = el("a",null,"用 Safari 或 Chrome 開啟"); a.href = location.pathname+"?openExternalBrowser=1"+location.hash;
+    show("","想在沒網路時也能看，請先",a,"一次");
+    return;
+  }
+  navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(()=>{
+    status(); addEventListener("online",status); addEventListener("offline",status);
+  }).catch(()=>{});
+})();
 </script>
 
 </body>
