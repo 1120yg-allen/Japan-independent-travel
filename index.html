@@ -61,6 +61,7 @@ nav.days{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:v
 
 main{padding-block:14px 40px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
 .leadin{min-width:0}
+p.pre{white-space:pre-line}
 .dayhead h2{font-size:21px}
 .dayhead .route{color:var(--muted);font-size:13.5px;margin-top:2px}
 
@@ -273,7 +274,7 @@ const KG = {role:"山上・上課滑雪的地方", name:"かぐら 主雪道（�
 const TRIP = {
   title: "湯澤與東京 自由行",
   eyebrow: "YUZAWA · TOKYO · 跨年",
-  version: "12/25 更新",
+  version: "12/25 雪況更新",
   agency: "自由行",
   start: "2026-12-27",
   pax: "滑雪 5 人・12/30 起在東京與宣懿會合",
@@ -361,7 +362,7 @@ const TRIP = {
     { date:"2026-12-28", title:"滑雪 Day 1（かぐら）", route:"Angel Resort 旁雪具店 → 接駁車 → かぐら三俣纜車站",
       places:[ {...KG}, {...YZ, role:"飯店・山下", hour:19} ],
       items:[
-        ["","⛷️ 以かぐら為主，岩原等開放再決定（12/24 更新）","かぐら 12/23 已恢復營業，但只開「かぐらメインゲレンデ」1 條雪道（長 1,500m、寬 30m、積雪 30cm，官方標中級）。岩原 12/24 官網仍延後開業、日期未定；如果開了，前一天跟教練一起決定要不要改回岩原。兩邊都不能滑，就走下方的不滑雪備案","注意"],
+        ["","⛷️ 以かぐら為主，岩原等開放再決定（12/25 更新）","かぐら 12/23 已恢復營業，但只開「かぐらメインゲレンデ」1 條雪道（長 1,500m、寬 30m、積雪 30cm，官方標中級）。岩原 12/25 官網仍延後開業、日期未定（早上積雪 0cm）；如果開了，前一天跟教練一起決定要不要改回岩原。兩邊都不能滑，就走下方的不滑雪備案","注意"],
         ["08:00","雪具店接駁：Angel Resort → かぐら（三俣）","從 Angel Resort 旁邊雪具店停車場出發，5 人都免費接駁（已預約，12/21 晚確認更改）。車程不到 15 分。教練說平日かぐら人也多，早點去排纜車","注意"],
         ["09:00","教練課集合：かぐら三俣纜車站（みつまたロープウェー）","晏嘉、昀芮、庚羲 3 人單板課。課程原訂 09:30–12:30、13:30–15:30；要換 3 段（纜車 → 連絡吊椅 → かぐら纜車）才到かぐら區，實際上課時間以教練安排為準",""],
         ["","不上課 2 人","楊正、景致自由滑",""],
@@ -379,20 +380,20 @@ const TRIP = {
       transit:{
         title:"備案：雪不夠時的行程（12/28）",
         transport:[
-          {name:"雪況（12/24 查詢）", tag:"かぐら已開・岩原未開", time:"かぐら 1 條雪道、岩原日期未定",
-           how:"かぐら：12/23 恢復營業，12/23 早上積雪山頂 40cm、山腳 20cm，官方提醒雪道變窄、有些地方草和地面露出來，建議不要用新板子。田代區預定 12/26 以後開。岩原：12/24 官網仍寫雪不夠、延後開業。12/26 早上的排程會再查一次開了幾條雪道。",
+          {name:"雪況（12/25 早上查詢）", tag:"かぐら已開・岩原未開", time:"かぐら 1 條雪道、岩原日期未定",
+           how:"かぐら：12/23 恢復營業，12/25 07:22 更新為「一部可能」（部分開放），積雪 40cm、比前一天多 2cm。官方提醒雪道變窄、有些地方草和地面露出來，建議不要用新板子。田代區還沒開，預定 12/26 以後。岩原：12/25 早上積雪 0cm，仍延後開業、日期未定。\n天氣預報：12/26 かぐら山上預估下 15–24cm，但陣風可能到時速 60–77 公里，纜車可能停駛；12/28 雪少、風小；12/29 各預報差很多（2–24cm）。\n湯澤其他雪場：苗場也部分開放（積雪 20cm，12/25 早上有 2 座纜車、吊椅因強風停駛）；神立、NASPA、湯澤高原的滑雪場都還沒開。12/26 早上的排程會再查一次。",
            warn:"滑雪課沒雪可以全部取消、雪具也可以退；住宿（Angel Resort）不能退款，沒雪也照樣住湯澤。かぐら有開但只有 1 條雪道時，課程要不要照上、能不能取消，要先問教練。",
            links:[["📊 在 Colab 開啟雪況追蹤筆記本（全部執行就能看到最新雪況）","https://colab.research.google.com/github/1120yg-allen/Japan-independent-travel/blob/main/notebooks/yuzawa_snow_weather.ipynb"],["岩原滑雪場 官網","https://iwa-ppara.com/"],["岩原滑雪場 官方 X","https://x.com/iwappara"],["湯澤各雪場積雪","https://www.travel-inn.co.jp/ski/snow-cover/area/joetsu/"]]},
           {name:"滑雪計畫：かぐら（神樂・三俣）", tag:"12/28–29 主要方案", time:"雪具店接駁 08:00 去・16:30 回",
            how:"SNOW RENTAL 接駁已預約，兩天都是 08:00 從雪具店停車場出發、16:30 在三俣纜車站入口回程，5 人免費，車程不到 15 分。山上走法：みつまた纜車 → みつまた第 1、第 2 吊椅 → かぐら纜車 → かぐらメインゲレンデ。みつまた區目前只當連絡道，不能在那邊練習。",
            times:[["かぐら目前運行時間","みつまた纜車 8:00 起，上山末班 14:00\nかぐら第 1 高速吊椅 8:30–15:00\n雪場平常營業 8:00–16:30、沒有夜滑"],["かぐら票價（成人）","1 日券 ¥8,500・2 日券 ¥15,500\n上午券 ¥6,700・下午券 ¥6,200\n官網免費會員（Seibu Prince）1 日券 ¥7,700"],["岩原（比較）","日間 8:00–17:00，另有夜滑；1 日券 ¥5,500；就在飯店旁，走 1–2 分"],["備案巴士去程（湯沢駅前 → かぐら三俣）","12/28 平日：7:40、8:20（8:38 到）、8:40（8:58 到）\n12/29 假日班表：7:40、8:00（8:18 到）、8:20、8:40"],["備案巴士回程（かぐら三俣 → 湯沢駅前）","12/28 平日：16:34、16:59、17:09、18:39\n12/29 假日班表：15:34、16:04、16:34、16:59、17:09、17:44、18:09、18:39"]],
            warn:"備案巴士在越後湯澤站東口「湯沢駅前」上車。12/29–1/3 平日也用假日班表，不要看錯張。急行車在部分小站不停，但會停かぐら三俣。雪場電話 025-788-9221。",
-           links:[["かぐらスキー場 官網","https://www.princehotels.co.jp/ski/kagura/winter/"],["かぐら 12/23 恢復營業公告","https://www.princehotels.co.jp/ski/kagura/informations/2026winter_reopen/"],["かぐら 雪道・吊椅即時狀況","https://www.princehotels.co.jp/ski/kagura/winter/coursemap/"],["かぐら 交通方式","https://www.princehotels.co.jp/ski/kagura/winter/access/"],["巴士時刻表：平日（12/28 用）","https://www.minamiechigo.co.jp/pdf/muikamachi/jikoku/weekday/crystalR8-12-all-w.pdf"],["巴士時刻表：假日（12/29–1/3 用）","https://www.minamiechigo.co.jp/pdf/muikamachi/jikoku/holiday/crystalR8-12-all-h.pdf"]]}
+           links:[["かぐらスキー場 官網","https://www.princehotels.co.jp/ski/kagura/winter/"],["かぐら 12/23 恢復營業公告","https://www.princehotels.co.jp/ski/kagura/informations/2026winter_reopen/"],["湯澤各雪場今日積雪一覽（觀光協會，每天早上更新）","https://www.e-yuzawa.gr.jp/sys/ski/"],["かぐら 雪道・吊椅即時狀況","https://www.princehotels.co.jp/ski/kagura/winter/coursemap/"],["かぐら 交通方式","https://www.princehotels.co.jp/ski/kagura/winter/access/"],["巴士時刻表：平日（12/28 用）","https://www.minamiechigo.co.jp/pdf/muikamachi/jikoku/weekday/crystalR8-12-all-w.pdf"],["巴士時刻表：假日（12/29–1/3 用）","https://www.minamiechigo.co.jp/pdf/muikamachi/jikoku/holiday/crystalR8-12-all-h.pdf"]]}
         ],
         plan:[
           ["09:35","搭飯店接駁車到越後湯澤站","飯店發車約 9:35・9:50・10:05"],
-          ["約 10:00","從車站走到湯澤高原纜車","步行約 8 分；纜車冬季 12 月中旬到 3 月下旬營運"],
-          ["10:00–12:00","湯澤高原ロープウェイ、雪遊公園","車站走約 10 分。纜車上到標高約 1,000m 看雪景；去年冬季 8:40–17:00 運行，今年營業日以官網為準"],
+          ["約 10:00","從車站走到湯澤高原纜車","步行約 8 分；冬季觀光營業中（12/25 確認）"],
+          ["10:00–12:00","湯澤高原ロープウェイ看雪景","纜車 8:40–16:20，下山末班 16:40；山上有餐廳和 kumo cafe。雪遊公園（ゆきあそびパーク）和滑雪場因為雪不夠還沒開（12/25 官網），去之前再看一次"],
           ["12:00","午餐：越後維新拉麵或中野屋へぎそば","越後維新 湯沢本店是沾麵、拉麵（營業時間未確認）；中野屋在車站東口步行 1 分"],
           ["13:30–15:30","ぽんしゅ館：日本酒試飲＋酒風呂","車站內；試飲 9:30–19:00、酒風呂 10:30–18:00（時期會變動）"],
           ["15:30–16:30","Yuzawa Catwork Cafe 貓咪咖啡廳","老闆是台灣人（Threads 推薦）；營業時間未確認，去之前先查"],
@@ -401,7 +402,7 @@ const TRIP = {
         ],
         spots:[
           {cat:"酒", name:"ぽんしゅ館 越後湯澤驛店", note:"新潟各酒藏的日本酒自助試飲、酒風呂溫泉，就在車站裡", q:"ぽんしゅ館 越後湯沢"},
-          {cat:"雪景", name:"湯澤高原 パノラマパーク", note:"大型纜車上山；雪遊公園適合不滑雪的人玩雪", q:"湯沢高原 ロープウェイ"},
+          {cat:"雪景", name:"湯澤高原 パノラマパーク", note:"大型纜車上山看雪景（12/25 有營業）；雪遊公園還沒開，要等積雪夠", q:"湯沢高原 ロープウェイ"},
           {cat:"吃", name:"中野屋 湯沢本店", note:"新潟名物へぎそば；11:00–20:00、週四公休（部落格資料）", q:"中野屋 湯沢本店"},
           {cat:"吃", name:"湯沢釜蔵（居酒屋）", note:"Yahoo!地圖評分 3.99（24 則）；晚餐選擇，年末營業請先確認", q:"湯沢釜蔵"},
           {cat:"文化", name:"雪國館（湯澤町歷史民俗資料館）", note:"川端康成《雪國》的舞台，雨雪天也能逛", q:"雪国館 湯沢"},
@@ -417,7 +418,7 @@ const TRIP = {
           ["清津峽溪谷隧道（新潟觀光）","https://niigata-kankou.or.jp/spot/detail_6950.html"],
           ["雪國豪雪ライナー（冬季巴士）","https://niigata-kankou.or.jp/traffic/detail_44029.html"],
           ["ぽんしゅ館 越後湯澤驛店","https://niigata-kankou.or.jp/spot/detail_7110.html"],
-          ["湯澤高原パノラマパーク","https://niigata-kankou.or.jp/spot/detail_6943.html"],
+          ["湯澤高原 今日營業狀況（官網）","https://www.yuzawakogen.com/"],
           ["越後湯澤不滑雪的玩法","https://kottsusan.com/echigoyuzawa-winter-noski/"],
           ["湯澤沒雪玩法（Threads）","https://www.threads.com/share/BAVUXNFhYQ"]
         ]
@@ -496,7 +497,7 @@ const TRIP = {
           ["清津峽溪谷隧道（新潟觀光）","https://niigata-kankou.or.jp/spot/detail_6950.html"],
           ["雪國豪雪ライナー（冬季巴士）","https://niigata-kankou.or.jp/traffic/detail_44029.html"],
           ["ぽんしゅ館 越後湯澤驛店","https://niigata-kankou.or.jp/spot/detail_7110.html"],
-          ["湯澤高原パノラマパーク","https://niigata-kankou.or.jp/spot/detail_6943.html"],
+          ["湯澤高原 今日營業狀況（官網）","https://www.yuzawakogen.com/"],
           ["越後湯澤不滑雪的玩法","https://kottsusan.com/echigoyuzawa-winter-noski/"],
           ["湯澤沒雪玩法（Threads）","https://www.threads.com/share/BAVUXNFhYQ"]
         ]
@@ -1096,7 +1097,7 @@ function freeSection(f){
     const c = el("div","tcard");
     const hd = el("div","thead");
     hd.append(el("b",null,t.name), el("span","ttag",t.tag));
-    c.append(hd, el("div","ttime num",t.time), el("p",null,t.how));
+    c.append(hd, el("div","ttime num",t.time), el("p","pre",t.how));
     if (t.times){ const dl=el("dl","ttimes"); t.times.forEach(([k,v])=>{ const dd=el("dd","num"); v.split("\n").forEach((line,i)=>{ if(i) dd.append(el("br")); dd.append(document.createTextNode(line)); }); dl.append(el("dt",null,k), dd); }); c.append(dl); }
     if (t.warn) c.append(el("p","twarn",t.warn));
     (t.links||[]).forEach(([txt,href])=>{ const a=el("a",null,txt); a.href=href; a.target="_blank"; a.rel="noopener"; c.append(a); });
